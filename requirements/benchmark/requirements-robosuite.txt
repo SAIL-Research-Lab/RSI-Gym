@@ -1,0 +1,11 @@
+# robosuite native environment; run pip from the repository root.
+-e ./third_party/robosuite
+numpy==1.26.4
+scipy==1.15.3
+mujoco==3.3.0
+gym==0.25.2
+gymnasium>=0.29,<2
+easydict==1.13
+cloudpickle==2.1.0
+future==0.18.2
+PyOpenGL==3.1.10

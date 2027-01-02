@@ -1,0 +1,16 @@
+# GitHub Pages serves the project homepage (index.html, script.js, styles.css,
+# assets/). Keep the READMEs and the research code out of the generated site.
+exclude:
+  - README.md
+  - README_zh.md
+  - harnesspai/
+  - harnesspai.egg-info/
+  - configs/
+  - data/
+  - environments/
+  - scripts/
+  - tests/
+  - third_party/
+  - runs/
+  - logs/
+  - pyproject.toml

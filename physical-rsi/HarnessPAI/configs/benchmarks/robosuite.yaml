@@ -1,0 +1,14 @@
+name: ROBOSUITE
+runtime:
+  env: robosuite
+  vars: {MUJOCO_GL: egl}
+adapter: harnesspai.envs.robosuite:RobosuiteAdapter
+services: [sam3, molmo, graspnet]
+action_backend: graspnet
+suites:
+  base: [TwoArmHandover, TwoArmLift, Insert, Lift, Stack, Restack, Wipe]
+split:                               # paper §5.1
+  evolve_seeds: [101, 125]
+  eval_seeds: [1, 100]
+success: env_done
+perception_gate: optional

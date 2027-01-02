@@ -1,0 +1,30 @@
+{
+  "benchmark": "robodojo",
+  "suite": "long_horizon",
+  "task_name": "put_bottles_into_dustbin",
+  "task_id": 2,
+  "task": "Pick up the bottles and throw them into the dustbin, using handover when needed.",
+  "source": "manual_from_task_definition",
+  "source_file": "third_party/RoboDojo/task/RoboDojo/tasks/put_bottles_into_dustbin.py",
+  "verification": "not_simulated",
+  "start": "s0",
+  "nodes": [
+    {"id": "s0", "type": "state", "label": "start"},
+    {"id": "p0", "type": "action", "label": "perceive", "description": "Locate all four bottles, the dustbin opening, and which arm can safely reach each side."},
+    {"id": "a0", "type": "action", "label": "transport_first_bottle_with_handover_if_needed", "description": "Grasp and carry the first bottle to the bin, handing it over only if needed for reach."},
+    {"id": "s1", "type": "state", "label": "first_bottle_held_over_dustbin"},
+    {"id": "a1", "type": "action", "label": "put_first_bottle_in_dustbin_then_repeat", "description": "Release the held bottle into the bin and verify it stays inside; repeat the full transfer for the remaining bottles."},
+    {"id": "s2", "type": "state", "label": "four_bottles_inside_dustbin"},
+    {"id": "a2", "type": "action", "label": "return_arms_home", "description": "Return the controlled arms to their starting poses without disturbing the completed scene."},
+    {"id": "s3", "type": "state", "label": "four_bottles_in_dustbin_and_arms_home", "terminal": true}
+  ],
+  "edges": [
+    ["s0", "p0"],
+    ["p0", "a0"],
+    ["a0", "s1"],
+    ["s1", "a1"],
+    ["a1", "s2"],
+    ["s2", "a2"],
+    ["a2", "s3"]
+  ]
+}

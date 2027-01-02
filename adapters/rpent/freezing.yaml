@@ -1,0 +1,4 @@
+# Paths are relative to each run's method workspace.
+harness.memory:
+  paths:
+    - memory/gym

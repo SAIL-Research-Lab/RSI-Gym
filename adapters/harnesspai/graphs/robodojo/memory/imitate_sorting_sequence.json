@@ -1,0 +1,30 @@
+{
+  "benchmark": "robodojo",
+  "suite": "memory",
+  "task_name": "imitate_sorting_sequence",
+  "task_id": 5,
+  "task": "Observe the object placement order, remember it, then place the corresponding objects into the basket in the same order.",
+  "source": "manual_from_task_definition",
+  "source_file": "third_party/RoboDojo/task/RoboDojo/tasks/imitate_sorting_sequence.py",
+  "verification": "not_simulated",
+  "start": "s0",
+  "nodes": [
+    {"id": "s0", "type": "state", "label": "start"},
+    {"id": "p0", "type": "action", "label": "perceive", "description": "Watch the support arm demonstrate the placement sequence; identify the objects and distinguish the demonstration basket from the destination basket."},
+    {"id": "a0", "type": "action", "label": "remember_demonstrated_object_order", "description": "Record the observed sequence before moving the controlled arms; match each demonstrated object to its counterpart."},
+    {"id": "s1", "type": "state", "label": "demonstrated_sequence_recorded"},
+    {"id": "a1", "type": "action", "label": "place_matching_objects_in_observed_order", "description": "Place one matching object at a time in the destination basket, in the recorded order. Leave the demonstration objects alone."},
+    {"id": "s2", "type": "state", "label": "five_matching_objects_placed_in_demonstrated_order"},
+    {"id": "a2", "type": "action", "label": "return_arms_home", "description": "Return the controlled arms to their starting poses without disturbing the completed scene."},
+    {"id": "s3", "type": "state", "label": "sequence_reproduced_and_arms_home", "terminal": true}
+  ],
+  "edges": [
+    ["s0", "p0"],
+    ["p0", "a0"],
+    ["a0", "s1"],
+    ["s1", "a1"],
+    ["a1", "s2"],
+    ["s2", "a2"],
+    ["a2", "s3"]
+  ]
+}

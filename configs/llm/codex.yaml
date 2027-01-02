@@ -1,0 +1,6 @@
+model: gpt-6.2-astra
+reasoning_effort: xhigh
+# The bundled Astra catalog caps the window here (95% effective).
+model_context_window: 872000
+# Per-result history budget. Code-mode exec also needs a per-call output budget.
+tool_output_token_limit: 128000

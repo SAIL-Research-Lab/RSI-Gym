@@ -1,0 +1,33 @@
+#findings{--graph:#50637a;--grid:#d8e1ed;--rule:#dbe3ec}
+#findings section{padding:clamp(76px,8.5vw,138px) 0}
+#findings #dynamics{color:#fff;background:#10263e;--graph:#bdd0e6;--grid:#31485f;--rule:#40566e}
+#findings #cost{background:#eef4fa}
+#findings .f-columns{display:grid;grid-template-columns:39% 54%;justify-content:space-between;align-items:center}
+#findings .f-index{color:var(--accent);text-transform:uppercase;font:550 .82rem/1.5 var(--mono);letter-spacing:.085em;margin-bottom:22px}
+#dynamics .f-index{color:#ff8784}
+#findings h2{font-size:clamp(2.55rem,4.05vw,3.8rem);line-height:1.06;letter-spacing:-.046em;color:inherit}
+#findings .takeaway>span{display:block;width:fit-content;color:var(--accent);font:600 .84rem/1.4 var(--mono);letter-spacing:0;margin-bottom:10px}
+#dynamics #f-dyn{font-size:clamp(2.15rem,3.5vw,3.4rem);text-wrap:balance}
+#findings #f-dyn span{color:#ffb3ae}
+#findings p{color:var(--graph);line-height:1.55;letter-spacing:-.012em;font-size:clamp(1rem,1.22vw,1.13rem)}
+#findings .f-copy>p{margin:22px 0 0;max-width:420px}
+#findings .f-stat{font-size:clamp(4.4rem,7vw,6.4rem);line-height:1;letter-spacing:-.052em;font-weight:570;margin:38px 0 11px;color:var(--accent)}
+#findings .f-stat span{font-size:.65em;margin-left:.05em}
+#findings .f-stat+p{font-size:1rem;margin:0;max-width:375px}
+#dynamics .f-stat{color:#ff8784}
+#findings .f-chart{min-width:0}
+#findings svg{display:block;width:100%;height:auto;overflow:visible;stroke:none;fill:var(--graph);font:440 16px var(--mono);letter-spacing:-.025em}
+#findings .f-note{font-size:.86rem;color:var(--graph);margin-top:9px;line-height:1.5}
+@media(max-width:960px){
+  #findings .f-columns{grid-template-columns:1fr;gap:42px}
+  #findings .wrap{max-width:680px}
+  #findings .f-copy>p,#findings .f-stat+p{max-width:unset}
+  #findings .f-index{margin-bottom:14px}
+  #findings .f-stat{margin:25px 0 7px}
+}
+@media(max-width:550px){
+  #findings section{padding:58px 0}
+  #findings .f-index{font-size:.75rem}
+  #findings h2{font-size:clamp(2rem,9.25vw,2.65rem)}
+  #findings svg{font-size:20px}
+}

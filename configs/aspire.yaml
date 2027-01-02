@@ -1,0 +1,20 @@
+artifacts: download  # download | share; candidate evaluations keep downloading.
+sandbox:
+  backend: harbor   # Override per run with --execution local|harbor.
+llm:
+  model: deepseek-flash
+method:
+  name: aspire
+  source_root: physical-rsi/ASPIRE
+  mode: iterative-debugging
+training:
+  frozen_components: []  # Use [harness.skills] to keep the starting shared skill library fixed.
+tasks:
+  benchmark: libero-pro
+  names:
+  - libero_goal_swap/put_the_wine_bottle_on_top_of_the_cabinet
+evaluation:
+  workers: 1  # Maximum concurrent evaluation trials across assigned GPUs.
+  video: true
+output_dir: runs/aspire
+# inherit_from: runs/another-experiment

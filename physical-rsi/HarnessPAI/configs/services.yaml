@@ -1,0 +1,67 @@
+# Placeholder version (published). The real values live in services.yaml.bk next to this
+# file (gitignored); when it exists it is read instead of this one.
+#
+# Model services. Each runs in its own env (configs/envs.yaml) and is reached only
+# over the network. `port` is base + gpu_stride * gpu, so one instance per GPU.
+#
+# Placeholders: {port} {gpu} {root} (repo root) {models} (models_dir)
+
+models_dir: /path/to/models
+
+# every service binds and is reached on this host
+host: 127.0.0.1
+# GPUs whose SAM3 + Molmo pair forms the perception fleet (stages/perception)
+fleet_gpus: [0, 2, 3, 4, 5, 6, 7]
+
+common_env:
+  HF_HOME: "{models}"
+  HF_HUB_OFFLINE: "1"
+  PYTHONUNBUFFERED: "1"
+  NO_PROXY: "127.0.0.1,localhost,<vlm-gateway-host>"
+  no_proxy: "127.0.0.1,localhost,<vlm-gateway-host>"
+
+services:
+  sam3:
+    env: sam3
+    cwd: "{root}/third_party/cap-x"
+    cmd: python capx/serving/launch_sam3_server.py --device cuda:0 --port {port} --host 127.0.0.1
+    port: {base: 8114, gpu_stride: 100}
+    health: /docs              # upstream capx servers have no /health; FastAPI serves /docs
+    vars: {PYOPENGL_PLATFORM: egl}
+
+  molmo:
+    env: molmo
+    cmd: >-
+      vllm serve {models}/Molmo2-8B --served-model-name allenai/Molmo2-8B
+      --port {port} --host 127.0.0.1 --max-model-len 4096
+      --gpu-memory-utilization 0.4 --trust-remote-code
+    port: {base: 8122, gpu_stride: 100}
+    health: /v1/models
+
+  pi05:
+    env: pi05
+    cwd: "{root}/third_party/openpi"
+    cmd: python scripts/serve_policy.py --env LIBERO --port {port}
+    port: {base: 8000, gpu_stride: 0}
+    health: /healthz
+    vars:
+      OPENPI_DATA_HOME: "{models}/openpi"
+      XLA_FLAGS: "--xla_gpu_enable_triton_gemm=false --xla_gpu_strict_conv_algorithm_picker=false"
+
+
+  pyroki:
+    # IK server; CPU/GPU split does not matter much, so it can share an idle GPU.
+    env: libero
+    cwd: "{root}/third_party/cap-x"
+    cmd: python capx/serving/launch_pyroki_server.py --port {port} --host 127.0.0.1
+      --robot panda_description --target-link panda_hand
+    port: {base: 8116, gpu_stride: 100}
+    health: /docs
+
+  graspnet:
+    env: graspnet
+    cwd: "{root}/third_party/cap-x"
+    cmd: python capx/serving/launch_contact_graspnet_server.py --device cuda --port {port} --host 127.0.0.1
+    port: {base: 8115, gpu_stride: 100}
+    health: /docs
+    vars: {PYOPENGL_PLATFORM: egl}

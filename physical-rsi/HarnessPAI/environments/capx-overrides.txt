@@ -1,0 +1,12 @@
+# Mirrors [tool.uv] override-dependencies of third_party/cap-x/pyproject.toml
+# (uv pip does not read a project's overrides; pass this with --override).
+transformers<5.0
+PyOpenGL==3.1.6
+PyOpenGL-accelerate==3.1.6
+numpy==1.26.4
+opencv-python-headless<4.13
+jax<0.4.30
+jaxlib<0.4.30
+# robosuite/gym/sam3/viser declare opencv-python; it would shadow the headless build
+# (both install cv2/) and break `import cv2`. Keep only the headless wheel.
+opencv-python ; sys_platform == 'never'

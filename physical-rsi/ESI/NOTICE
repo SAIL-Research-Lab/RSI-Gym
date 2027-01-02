@@ -1,0 +1,16 @@
+Project: ESI: An Embodied Self-Improvement Flywheel for LLM-VLA Agents
+
+Original ESI contributions: Copyright 2026 Zerith Robotics.
+
+Original research concept, system architecture, and initial implementation: Yundi Cai.
+
+Institutional support: ZERITH.
+
+This project includes material derived from GPT-as-Policy.
+Copyright (c) 2026 Yu-Mool Shu and Lipxin Zheng
+The inherited portions retain their upstream license. The full MIT notice
+is included in third_party/gpt-as-policy/LICENSE.
+
+Additional third-party attributions and licensing scope are described in
+THIRD_PARTY_NOTICES.md. This NOTICE provides attribution information and
+does not modify the terms of any applicable license.

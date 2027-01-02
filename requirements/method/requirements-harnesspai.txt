@@ -1,0 +1,9 @@
+# Install from the repository root in a standalone Python 3.11 Conda environment.
+# Link it with ln -s "$CONDA_PREFIX" .venv-harnesspai for local and Harbor runs.
+# Local runs need Claude Code or Codex on PATH. The robot worker owns simulator dependencies.
+# Sandboxed Bash on Linux/WSL2 requires bubblewrap and socat.
+-r ../../requirements.txt
+./physical-rsi/HarnessPAI[agents]
+
+# For native graph generation or video diagnosis, also install a prepared cap-x checkout
+# with `python -m pip install --no-deps /path/to/cap-x` to leave simulator dependencies out.

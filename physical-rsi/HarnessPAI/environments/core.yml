@@ -1,0 +1,5 @@
+name: core
+# channel: $CONDA_CHANNEL from setup.sh (tuna mirror by default)
+dependencies:
+  - python=3.11
+  - pip

@@ -1,0 +1,66 @@
+# Local environments and generated files.
+.venv*
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+build/
+dist/
+*.so
+*.dll
+*.o
+*.a
+
+# Local workspaces, reports and downloaded archives.
+/.libero/
+/runs
+/tests/
+/docs/
+/.codex/
+/.playwright-cli/
+/output/
+# Third-party source and assets are distributed as a separate download.
+/third_party/
+
+# Weights and runtime output; keep simulation meshes, textures and initial states.
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.engine
+*.log
+events.out.tfevents.*
+MUJOCO_LOG.TXT
+wandb/
+tensorboard/
+outputs/
+results/
+
+# Credentials and machine-specific files.
+.env
+.env.*
+!.env.example
+!.env.template
+*.env
+*.local.yaml
+*.local.yml
+*.pem
+*.key
+*.pub
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+/assets/paper.pdf
+/.ssh/
+/.secrets/
+/.claude/settings.local.json
+mjkey.txt
+.DS_Store
+Thumbs.db

@@ -1,0 +1,34 @@
+{
+  "benchmark": "robodojo",
+  "suite": "precision",
+  "task_name": "build_tower",
+  "task_id": 7,
+  "task": "Build a tower using the wooden blocks and wooden boards.",
+  "source": "manual_from_task_definition",
+  "source_file": "third_party/RoboDojo/task/RoboDojo/tasks/build_tower.py",
+  "verification": "not_simulated",
+  "start": "s0",
+  "nodes": [
+    {"id": "s0", "type": "state", "label": "start"},
+    {"id": "p0", "type": "action", "label": "perceive", "description": "Locate the boards and blocks; identify pieces that can form paired supports and the upper stack."},
+    {"id": "a0", "type": "action", "label": "place_lower_supports_and_board", "description": "Stand two supports and bridge them with the lower board."},
+    {"id": "s1", "type": "state", "label": "lower_board_stable_on_paired_supports"},
+    {"id": "a1", "type": "action", "label": "place_middle_supports_and_board", "description": "Place two uprights on the lower board, then place and center the upper board across them."},
+    {"id": "s2", "type": "state", "label": "upper_board_stable_on_paired_supports"},
+    {"id": "a2", "type": "action", "label": "stack_top_blocks_upright", "description": "Stack the two top blocks successively on the upper board without shifting the supports."},
+    {"id": "s3", "type": "state", "label": "tower_stable_with_two_upright_top_blocks"},
+    {"id": "a3", "type": "action", "label": "return_arms_home", "description": "Return the controlled arms to their starting poses without disturbing the completed scene."},
+    {"id": "s4", "type": "state", "label": "tower_complete_and_arms_home", "terminal": true}
+  ],
+  "edges": [
+    ["s0", "p0"],
+    ["p0", "a0"],
+    ["a0", "s1"],
+    ["s1", "a1"],
+    ["a1", "s2"],
+    ["s2", "a2"],
+    ["a2", "s3"],
+    ["s3", "a3"],
+    ["a3", "s4"]
+  ]
+}

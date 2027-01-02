@@ -1,0 +1,42 @@
+# Placeholder version (published). The real values live in envs.yaml.bk next to this
+# file (gitignored); when it exists it is read instead of this one.
+#
+# Logical env name -> micromamba env.
+#
+# Every benchmark and every model service gets its own env because their deps
+# conflict (three robosuite versions; vllm/torch 2.9 vs sam3/torch 2.8 vs openpi/jax).
+# `spec` points at environments/<spec>.yml (+ .post.sh); envs without a spec are
+# pre-existing ones used until a spec is written.
+
+# HarnessPAI envs live under their own root (environments/setup.sh) so `sam3`/`molmo`
+# never collide with pre-existing envs in ~/micromamba.
+mamba_root: /path/to/micromamba-harnesspai
+
+# Env build (environments/setup.sh). Top-level scalars only: the shell reads them
+# with environments/_cfg.sh before any python env exists.
+# conda-forge channel or a mirror of it
+conda_channel: https://conda.anaconda.org/conda-forge
+# reached directly during builds (TLS resets on git fetch through the proxy)
+build_no_proxy: github.com,codeload.github.com
+# uv settings passed to every `uv pip install` (--config-file)
+uv_config: configs/uv.toml
+# RoboCasa kitchen assets (~23G, not in git) linked into the robocasa env
+robocasa_assets_src: /path/to/robocasa/robocasa/models/assets
+# LIBERO-PRO datasets (~32G, not in git) symlinked to data/libero/datasets
+libero_datasets_src: /path/to/LIBERO-PRO/libero/datasets
+
+envs:
+  # control: evolution loop, agents, memory. No simulator, no torch.
+  core:      {name: core,           spec: core,      checks: [harnesspai, capx.utils.video_utils, yaml, cv2]}
+
+  # benchmarks: the rollout process runs here
+  libero:    {name: libero,         spec: libero,    checks: [harnesspai, capx, capx.integrations, capx.integrations.vision.molmo, libero, libero.envs, robosuite, openpi_client, sam3, pyroki, contact_graspnet_pytorch]}
+  # robocasa: simulator only (deps conflict with capx); no HarnessPAI code targets it yet.
+  robocasa:  {name: robocasa,       spec: robocasa,  checks: [robocasa, robosuite]}
+  robosuite: {name: robosuite,      spec: robosuite, checks: [harnesspai, capx, capx.integrations, capx.integrations.vision.molmo, robosuite, pyroki]}
+
+  # services
+  sam3:      {name: sam3,           spec: sam3,      checks: [sam3, torch, fastapi, uvicorn, tyro]}
+  molmo:     {name: molmo,          spec: molmo,     checks: [vllm, torch]}
+  pi05:      {name: pi05,           spec: pi05,      checks: [openpi, jax]}
+  graspnet:  {name: graspnet,       spec: graspnet,  checks: [contact_graspnet_pytorch, torch, fastapi, viser, capx.utils.graspnet_utils]}

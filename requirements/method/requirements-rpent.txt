@@ -1,0 +1,8 @@
+# RPent method and platform clients only (Python >=3.10,<3.13).
+# Install from the repository root; robot, VLA and perception servers live elsewhere.
+-r ../../requirements.txt
+./physical-rsi/RPent
+openai-codex==0.177.1
+Pillow>=10
+imageio[ffmpeg]
+openpi-client @ git+https://github.com/XPolicyLab/XPolicyLab.git@bb9a0b5f5136a74503b679af830bfd0a3a837d5c#subdirectory=policy/Pi_05/openpi/packages/openpi-client

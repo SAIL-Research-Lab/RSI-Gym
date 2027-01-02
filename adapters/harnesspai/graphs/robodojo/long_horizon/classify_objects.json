@@ -1,0 +1,30 @@
+{
+  "benchmark": "robodojo",
+  "suite": "long_horizon",
+  "task_name": "classify_objects",
+  "task_id": 1,
+  "task": "Sort all loose objects by type into three baskets, one type per basket. You may choose any basket for each type. Release the objects and let them settle inside, then return both controlled arms to their episode-start positions and orientations.",
+  "source": "manual_from_task_definition",
+  "source_file": "third_party/RoboDojo/task/RoboDojo/tasks/classify_objects.py",
+  "verification": "not_simulated",
+  "start": "s0",
+  "nodes": [
+    {"id": "s0", "type": "state", "label": "start"},
+    {"id": "p0", "type": "action", "label": "perceive", "description": "Identify the objects, their visible categories, and all three baskets."},
+    {"id": "a0", "type": "action", "label": "assign_distinct_baskets_to_categories", "description": "Use a consistent category-to-basket assignment for the current task."},
+    {"id": "s1", "type": "state", "label": "one_destination_basket_per_category"},
+    {"id": "a1", "type": "action", "label": "place_objects_by_category_in_baskets", "description": "Move each object to its category basket and verify it settles inside; keep categories separate."},
+    {"id": "s2", "type": "state", "label": "objects_sorted_by_category_in_three_baskets"},
+    {"id": "a2", "type": "action", "label": "return_arms_home", "description": "Return the controlled arms to their starting poses without disturbing the completed scene."},
+    {"id": "s3", "type": "state", "label": "categories_sorted_and_arms_home", "terminal": true}
+  ],
+  "edges": [
+    ["s0", "p0"],
+    ["p0", "a0"],
+    ["a0", "s1"],
+    ["s1", "a1"],
+    ["a1", "s2"],
+    ["s2", "a2"],
+    ["a2", "s3"]
+  ]
+}

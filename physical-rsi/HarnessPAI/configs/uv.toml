@@ -1,0 +1,9 @@
+# uv settings shared by every env's post-install (environments/setup.sh passes --config-file;
+# path set by `uv_config` in configs/envs.yaml).
+# Mirrors [tool.uv.extra-build-dependencies] of third_party/cap-x/pyproject.toml, which
+# `uv pip install` does not pick up from a path dependency.
+[extra-build-dependencies]
+egl-probe = ["cmake<3.27"]
+contact-graspnet-pytorch = ["numpy"]
+pointnet2 = ["torch"]
+knn = ["torch"]

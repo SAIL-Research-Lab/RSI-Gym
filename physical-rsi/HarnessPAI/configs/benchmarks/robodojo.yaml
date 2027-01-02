@@ -1,0 +1,4 @@
+# The Gym Robot worker runs RoboDojo; HarnessPAI only checks the candidate entrypoint.
+name: ROBODOJO
+runtime:
+  env: core

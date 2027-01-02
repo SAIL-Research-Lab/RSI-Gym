@@ -1,0 +1,5 @@
+# Preserve vendored bytes for upstream checksum verification across platforms.
+physical-rsi/ASPIRE/** -text
+physical-rsi/RPent/** -text
+physical-rsi/ReWeave/** -text
+*.bash text eol=lf

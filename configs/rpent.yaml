@@ -1,0 +1,30 @@
+# The Harbor agent mounts the same RPent virtual environment used by local runs.
+# Robot, VLA and perception services run in their own external environments.
+artifacts: share  # download | share; candidate evaluations keep downloading.
+sandbox:
+  backend: harbor
+  mounts:
+    - source: .venv-rpent
+      target: .venv-rpent
+llm:
+  model: gpt-6.2-astra
+  protocol: openai
+method:
+  name: rpent
+  source_root: physical-rsi/RPent
+  mode: explore
+
+  # The mount keeps this interpreter at the same absolute path on the host and in Harbor.
+  python: .venv-rpent/bin/python  # Optional; omit to use the execution backend's interpreter.
+  # memory_dir: /path/to/initial/local-memory
+training:
+  frozen_components: []  # Use [harness.memory] to keep the starting memory fixed.
+tasks:
+  benchmark: libero-pro
+  names:
+    - libero_goal_swap/put_the_wine_bottle_on_top_of_the_cabinet
+evaluation:
+  workers: 8
+  video: false
+output_dir: runs/rpent
+# inherit_from: runs/parent-experiment

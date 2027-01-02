@@ -1,0 +1,45 @@
+# Per-task Gym RNG seed selections; these are not saved-state indices.
+# Native environments have no finite saved-state seed inventory.
+# 0..34 is the chosen experiment sample, not the benchmark seed limit.
+tasks:
+  # RNG seeds; experiment sample: 0..34.
+  cube_lifting/cube_lifting:
+    train: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    validation: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    eval: [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+
+  # RNG seeds; experiment sample: 0..34.
+  cube_restack/cube_restack:
+    train: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    validation: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    eval: [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+
+  # RNG seeds; experiment sample: 0..34.
+  cube_stack/cube_stack:
+    train: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    validation: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    eval: [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+
+  # RNG seeds; experiment sample: 0..34.
+  nut_assembly/nut_assembly:
+    train: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    validation: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    eval: [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+
+  # RNG seeds; experiment sample: 0..34.
+  spill_wipe/spill_wipe:
+    train: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    validation: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    eval: [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+
+  # RNG seeds; experiment sample: 0..34.
+  two_arm_lift/two_arm_lift:
+    train: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    validation: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    eval: [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]
+
+  # RNG seeds; experiment sample: 0..34.
+  two_arm_handover/two_arm_handover:
+    train: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    validation: [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    eval: [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34]

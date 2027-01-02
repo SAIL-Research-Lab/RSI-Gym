@@ -1,0 +1,7 @@
+# LIBERO-Pro native environment; run pip from the repository root.
+# Prepare LIBERO_CONFIG_PATH and native assets as documented in README.md.
+-e ./third_party/LIBERO-PRO
+# LIBERO-Pro imports the pinned robosuite checkout.
+-r requirements-robosuite.txt
+robomimic==0.2.0
+bddl==1.0.1

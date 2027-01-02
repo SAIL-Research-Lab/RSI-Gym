@@ -1,0 +1,64 @@
+{
+  "policy": {
+    "approach": "drop",
+    "close": "keep",
+    "grasp": "keep",
+    "lift": "drop",
+    "perceive": "drop",
+    "place": "keep",
+    "transport": "drop",
+    "turn_on": "keep"
+  },
+  "reasons": {
+    "approach": "Pure motion toward the object; a transition into the grasp, not a semantic act.",
+    "close": "Changes world state by shutting a drawer/door, a step a person would state.",
+    "grasp": "Changes what the gripper holds, a core semantic manipulation action.",
+    "lift": "Straight-up motion after grasping; a transition, not a distinct semantic step.",
+    "perceive": "Perception-only step with no world or gripper state change.",
+    "place": "Changes world state by putting the held object down, an explicit semantic act.",
+    "transport": "Carrying the held object across space is a motion transition between grasp and place.",
+    "turn_on": "Changes world state by activating the stove, a step a person would say out loud."
+  },
+  "phase_types_seen": {
+    "approach": [
+      "approach_alphabet_soup",
+      "approach_tomato_sauce",
+      "approach_cream_cheese",
+      "approach_butter"
+    ],
+    "close": [
+      "close_drawer",
+      "close_microwave_door"
+    ],
+    "grasp": [
+      "grasp_alphabet_soup",
+      "grasp_tomato_sauce",
+      "grasp_cream_cheese",
+      "grasp_butter"
+    ],
+    "lift": [
+      "lift_alphabet_soup",
+      "lift_tomato_sauce",
+      "lift_cream_cheese",
+      "lift_butter"
+    ],
+    "perceive": [
+      "perceive"
+    ],
+    "place": [
+      "place_alphabet_soup",
+      "place_tomato_sauce",
+      "place_cream_cheese",
+      "place_butter"
+    ],
+    "transport": [
+      "transport_alphabet_soup",
+      "transport_tomato_sauce",
+      "transport_cream_cheese",
+      "transport_butter"
+    ],
+    "turn_on": [
+      "turn_on_stove"
+    ]
+  }
+}

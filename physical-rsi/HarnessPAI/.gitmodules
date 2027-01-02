@@ -1,0 +1,12 @@
+[submodule "third_party/cap-x"]
+	path = third_party/cap-x
+	url = https://github.com/capgym/cap-x.git
+[submodule "third_party/openpi"]
+	path = third_party/openpi
+	url = https://github.com/Physical-Intelligence/openpi.git
+[submodule "third_party/robocasa"]
+	path = third_party/robocasa
+	url = https://github.com/robocasa/robocasa.git
+[submodule "third_party/robocasa_robosuite"]
+	path = third_party/robocasa_robosuite
+	url = https://github.com/ARISE-Initiative/robosuite.git

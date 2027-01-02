@@ -1,0 +1,16 @@
+name: LIBERO
+runtime:
+  env: libero
+  vars: {MUJOCO_GL: egl, LIBERO_CONFIG_PATH: "{root}/configs/libero"}
+adapter: harnesspai.envs.libero:LiberoAdapter
+services: [sam3, molmo, pi05]
+action_backend: vla_pi05
+# LIBERO-PRO is not a separate benchmark: its perturbations are suites of LIBERO.
+suites:
+  base:  [libero_spatial, libero_object, libero_goal, libero_10]
+  perturbations: [swap, task]        # -> libero_<suite>_swap / libero_<suite>_task
+split:                               # paper §5.1
+  evolve_seeds: [0, 14]
+  eval_seeds: [0, 49]
+success: env_done
+perception_gate: optional

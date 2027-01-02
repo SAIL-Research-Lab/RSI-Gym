@@ -1,0 +1,30 @@
+{
+  "benchmark": "robodojo",
+  "suite": "long_horizon",
+  "task_name": "play_stacking_toy",
+  "task_id": 7,
+  "task": "Place all stacking toy pieces onto the correct pegs.",
+  "source": "manual_from_task_definition",
+  "source_file": "third_party/RoboDojo/task/RoboDojo/tasks/play_stacking_toy.py",
+  "verification": "not_simulated",
+  "start": "s0",
+  "nodes": [
+    {"id": "s0", "type": "state", "label": "start"},
+    {"id": "p0", "type": "action", "label": "perceive", "description": "Identify the toy pieces, matching pegs, hole orientations, and a safe assembly order from the current scene."},
+    {"id": "a0", "type": "action", "label": "match_pieces_to_pegs", "description": "Determine each piece’s compatible peg from the observed shapes; do not assume positions repeat across scenes."},
+    {"id": "s1", "type": "state", "label": "piece_to_peg_matches_ready"},
+    {"id": "a1", "type": "action", "label": "place_all_pieces_on_matching_pegs", "description": "For each piece, align its opening with its peg, lower until seated, then verify it is stable before proceeding."},
+    {"id": "s2", "type": "state", "label": "all_toy_pieces_seated_on_their_pegs"},
+    {"id": "a2", "type": "action", "label": "return_arms_home", "description": "Return the controlled arms to their starting poses without disturbing the completed scene."},
+    {"id": "s3", "type": "state", "label": "toy_assembled_and_arms_home", "terminal": true}
+  ],
+  "edges": [
+    ["s0", "p0"],
+    ["p0", "a0"],
+    ["a0", "s1"],
+    ["s1", "a1"],
+    ["a1", "s2"],
+    ["s2", "a2"],
+    ["a2", "s3"]
+  ]
+}

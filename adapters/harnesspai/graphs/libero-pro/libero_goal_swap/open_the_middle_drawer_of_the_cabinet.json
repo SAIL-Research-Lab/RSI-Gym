@@ -1,0 +1,34 @@
+{
+  "benchmark": "libero-pro",
+  "suite": "libero_goal_swap",
+  "task_name": "open_the_middle_drawer_of_the_cabinet",
+  "task_id": 0,
+  "task": "Open the middle layer of the drawer",
+  "source": "manual_from_task_definition",
+  "source_file": "third_party/LIBERO-PRO/libero/libero/bddl_files/libero_goal_swap/open_the_middle_drawer_of_the_cabinet.bddl",
+  "verification": "not_simulated",
+  "start": "s0",
+  "nodes": [
+    {"id": "s0", "type": "state", "label": "start"},
+    {"id": "p0", "type": "action", "label": "perceive", "description": "Identify the middle drawer and its handle; distinguish it from the top and bottom drawers."},
+    {"id": "a0", "type": "action", "label": "approach_middle_drawer_handle", "description": "Approach the handle of the middle drawer."},
+    {"id": "s1", "type": "state", "label": "at_middle_drawer_handle"},
+    {"id": "a1", "type": "action", "label": "grasp_middle_drawer_handle", "description": "Grip the handle without pushing the drawer closed."},
+    {"id": "s2", "type": "state", "label": "grasped_middle_drawer_handle"},
+    {"id": "a2", "type": "action", "label": "open_middle_drawer", "description": "Pull along the drawer travel direction until it is open."},
+    {"id": "s3", "type": "state", "label": "middle_drawer_open"},
+    {"id": "a3", "type": "action", "label": "release_middle_drawer_handle", "description": "Release the handle without moving the drawer back."},
+    {"id": "s4", "type": "state", "label": "middle_drawer_open_and_released", "terminal": true}
+  ],
+  "edges": [
+    ["s0", "p0"],
+    ["p0", "a0"],
+    ["a0", "s1"],
+    ["s1", "a1"],
+    ["a1", "s2"],
+    ["s2", "a2"],
+    ["a2", "s3"],
+    ["s3", "a3"],
+    ["a3", "s4"]
+  ]
+}

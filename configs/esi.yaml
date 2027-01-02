@@ -1,0 +1,24 @@
+artifacts: download
+sandbox:
+  backend: local
+llm:
+  model: gpt-6.2-astra
+  protocol: openai
+method:
+  name: esi
+  source_root: physical-rsi/ESI
+  python: .venv-esi/bin/python
+  rounds: 3
+tasks:
+  benchmark: robodojo
+  names:
+    - long_horizon/classify_objects
+train:
+  rlinf_torch:
+    checkpoint: third_party/Pi05/RLinf-Pi05-LIBERO-130-fullshot-SFT
+  openpi:
+    checkpoint: third_party/Pi05/robodojo_pi05/59999
+evaluation:
+  workers: 1
+  video: true
+output_dir: runs/esi

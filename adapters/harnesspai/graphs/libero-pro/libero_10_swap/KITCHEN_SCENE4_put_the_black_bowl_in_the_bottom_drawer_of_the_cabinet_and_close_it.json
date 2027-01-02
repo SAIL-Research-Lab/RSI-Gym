@@ -1,0 +1,42 @@
+{
+  "benchmark": "libero-pro",
+  "suite": "libero_10_swap",
+  "task_name": "KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it",
+  "task_id": 3,
+  "task": "put the black bowl in the bottom drawer of the cabinet and close it",
+  "source": "manual_from_task_definition",
+  "source_file": "third_party/LIBERO-PRO/libero/libero/bddl_files/libero_10_swap/KITCHEN_SCENE4_put_the_black_bowl_in_the_bottom_drawer_of_the_cabinet_and_close_it.bddl",
+  "verification": "not_simulated",
+  "start": "s0",
+  "nodes": [
+    {"id": "s0", "type": "state", "label": "start"},
+    {"id": "p0", "type": "action", "label": "perceive", "description": "Locate the black bowl, the initially open bottom drawer, and its front or handle from the current scene."},
+    {"id": "a0", "type": "action", "label": "approach_black_bowl", "description": "Approach the bowl along a clear grasp direction."},
+    {"id": "s1", "type": "state", "label": "at_black_bowl"},
+    {"id": "a1", "type": "action", "label": "grasp_black_bowl", "description": "Secure the bowl before lifting it."},
+    {"id": "s2", "type": "state", "label": "grasped_black_bowl"},
+    {"id": "a2", "type": "action", "label": "lift_black_bowl", "description": "Lift clear of the table and nearby objects."},
+    {"id": "s3", "type": "state", "label": "lifted_black_bowl"},
+    {"id": "a3", "type": "action", "label": "transport_black_bowl_to_bottom_drawer", "description": "Carry the bowl to the bottom drawer opening, avoiding the drawer lip and cabinet frame."},
+    {"id": "s4", "type": "state", "label": "black_bowl_at_bottom_drawer_opening"},
+    {"id": "a4", "type": "action", "label": "place_black_bowl_in_bottom_drawer", "description": "Set the bowl fully inside so it does not block closure. Release it and withdraw the gripper clear of the opening."},
+    {"id": "s5", "type": "state", "label": "black_bowl_in_bottom_drawer"},
+    {"id": "a5", "type": "action", "label": "close_bottom_drawer", "description": "Move to the front or handle and close the bottom drawer along its slide axis while keeping the bowl inside."},
+    {"id": "s6", "type": "state", "label": "bottom_drawer_closed_with_black_bowl_inside", "terminal": true}
+  ],
+  "edges": [
+    ["s0", "p0"],
+    ["p0", "a0"],
+    ["a0", "s1"],
+    ["s1", "a1"],
+    ["a1", "s2"],
+    ["s2", "a2"],
+    ["a2", "s3"],
+    ["s3", "a3"],
+    ["a3", "s4"],
+    ["s4", "a4"],
+    ["a4", "s5"],
+    ["s5", "a5"],
+    ["a5", "s6"]
+  ]
+}

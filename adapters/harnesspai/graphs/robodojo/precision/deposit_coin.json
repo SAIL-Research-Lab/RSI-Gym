@@ -1,0 +1,34 @@
+{
+  "benchmark": "robodojo",
+  "suite": "precision",
+  "task_name": "deposit_coin",
+  "task_id": 5,
+  "task": "Pick up the coin from the holder and insert it precisely into the coin bank.",
+  "source": "manual_from_task_definition",
+  "source_file": "third_party/RoboDojo/task/RoboDojo/tasks/deposit_coin.py",
+  "verification": "not_simulated",
+  "start": "s0",
+  "nodes": [
+    {"id": "s0", "type": "state", "label": "start"},
+    {"id": "p0", "type": "action", "label": "perceive", "description": "Locate the coin in its holder and determine the pose and opening direction of the coin-bank slot."},
+    {"id": "a0", "type": "action", "label": "grasp_coin_from_holder", "description": "Grip the coin securely by its edge and lift it free."},
+    {"id": "s1", "type": "state", "label": "coin_clear_of_holder"},
+    {"id": "a1", "type": "action", "label": "align_coin_edge_with_bank_slot", "description": "Orient the coin edge-on to the opening and position it over the slot."},
+    {"id": "s2", "type": "state", "label": "coin_edge_aligned_with_bank_slot"},
+    {"id": "a2", "type": "action", "label": "insert_and_release_coin_into_bank", "description": "Insert without scraping the slot, release, and check that the coin goes inside."},
+    {"id": "s3", "type": "state", "label": "coin_inside_bank"},
+    {"id": "a3", "type": "action", "label": "return_arms_home", "description": "Return the controlled arms to their starting poses without disturbing the completed scene."},
+    {"id": "s4", "type": "state", "label": "coin_inside_bank_and_arms_home", "terminal": true}
+  ],
+  "edges": [
+    ["s0", "p0"],
+    ["p0", "a0"],
+    ["a0", "s1"],
+    ["s1", "a1"],
+    ["a1", "s2"],
+    ["s2", "a2"],
+    ["a2", "s3"],
+    ["s3", "a3"],
+    ["a3", "s4"]
+  ]
+}

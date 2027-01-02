@@ -1,0 +1,1 @@
+"""ASPIRE native workflow adapter."""

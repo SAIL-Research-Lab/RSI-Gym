@@ -1,0 +1,13 @@
+llm:
+  model: gpt-6.2-astra
+method:
+  name: embodiedevo
+  python: .venv-embodiedevo/bin/python
+tasks:
+  benchmark: robodojo
+  names:
+    - generalization/stack_bowls
+evaluation:
+  workers: 1
+  video: true
+output_dir: runs/embodiedevo

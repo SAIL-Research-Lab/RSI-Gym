@@ -1,0 +1,38 @@
+{
+  "benchmark": "robodojo",
+  "suite": "precision",
+  "task_name": "insert_key",
+  "task_id": 6,
+  "task": "Pick up the key, hand it over to the other hand, insert it into the keyhole, then turn it.",
+  "source": "manual_from_task_definition",
+  "source_file": "third_party/RoboDojo/task/RoboDojo/tasks/insert_key.py",
+  "verification": "not_simulated",
+  "start": "s0",
+  "nodes": [
+    {"id": "s0", "type": "state", "label": "start"},
+    {"id": "p0", "type": "action", "label": "perceive", "description": "Locate the key, its insertion direction, the keyhole, and a clear handover pose."},
+    {"id": "a0", "type": "action", "label": "grasp_key_with_first_arm", "description": "Grip the key at a region that leaves room for the receiving arm."},
+    {"id": "s1", "type": "state", "label": "key_lifted_by_first_arm"},
+    {"id": "a1", "type": "action", "label": "handover_key_to_other_arm", "description": "Secure the receiving grasp before releasing the first arm."},
+    {"id": "s2", "type": "state", "label": "key_held_by_receiving_arm"},
+    {"id": "a2", "type": "action", "label": "align_key_with_keyhole", "description": "Match the key’s insertion direction and orientation to the observed opening."},
+    {"id": "s3", "type": "state", "label": "key_aligned_to_keyhole"},
+    {"id": "a3", "type": "action", "label": "insert_key_into_keyhole", "description": "Insert while preserving alignment and maintaining the grasp."},
+    {"id": "s4", "type": "state", "label": "key_seated_in_keyhole"},
+    {"id": "a4", "type": "action", "label": "turn_inserted_key", "description": "Turn the seated key without drawing it out of the keyhole."},
+    {"id": "s5", "type": "state", "label": "key_inserted_and_turned", "terminal": true}
+  ],
+  "edges": [
+    ["s0", "p0"],
+    ["p0", "a0"],
+    ["a0", "s1"],
+    ["s1", "a1"],
+    ["a1", "s2"],
+    ["s2", "a2"],
+    ["a2", "s3"],
+    ["s3", "a3"],
+    ["a3", "s4"],
+    ["s4", "a4"],
+    ["a4", "s5"]
+  ]
+}

@@ -1,0 +1,45 @@
+[project]
+name = "harnesspai"
+version = "0.1.0"
+description = "HarnessPAI: an evolving code harness for Physical AI."
+readme = "README.md"
+requires-python = ">=3.10, <3.13"
+license = { text = "MIT" }
+# Kept light on purpose: the control env (hpai-core) never loads a simulator or
+# torch. Simulator / model deps come from capx and live in per-benchmark and
+# per-service micromamba envs (environments/).
+dependencies = [
+  "numpy",
+  "pyyaml",
+  "requests",
+  "pillow",
+  "imageio[ffmpeg]",
+  "opencv-python-headless",
+  "h5py",
+]
+
+[project.optional-dependencies]
+# Coding-agent backends used by the evolution loop.
+agents = ["openai"]
+dev = ["pytest>=8", "ruff"]
+
+[project.scripts]
+harnesspai = "harnesspai.cli:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["harnesspai*"]
+
+[tool.setuptools.package-data]
+"harnesspai" = ["**/*.md", "**/*.json"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["third_party/**", "runs/**"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

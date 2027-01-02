@@ -1,0 +1,13 @@
+# Observation bindings for the deployed Pi0.5 checkpoints.
+# This file belongs to the method workspace and is included in candidate snapshots.
+vla:
+  libero-pro:
+    provider: pi05_libero_rlinf
+    observation:
+      cameras:
+        main_images: {name: agentview, size: [256, 256], flip_horizontal: true}
+        wrist_images: {name: robot0_eye_in_hand, size: [256, 256], flip_horizontal: true}
+      state:
+        - {arm: primary, field: position, frame: world}
+        - {arm: primary, field: rotation_vector, frame: world}
+        - {arm: primary, field: gripper_joint_positions}

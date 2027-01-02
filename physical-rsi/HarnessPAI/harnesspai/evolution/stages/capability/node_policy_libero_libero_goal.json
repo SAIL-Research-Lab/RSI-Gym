@@ -1,0 +1,170 @@
+{
+  "policy": {
+    "approach_black_bottle": "drop",
+    "approach_bowl": "drop",
+    "approach_cream_cheese": "drop",
+    "approach_drawer": "drop",
+    "approach_middle_drawer": "drop",
+    "approach_plate": "drop",
+    "approach_wine_bottle": "drop",
+    "grasp_black_bottle": "keep",
+    "grasp_bowl": "keep",
+    "grasp_cream_cheese": "keep",
+    "grasp_middle_drawer": "keep",
+    "grasp_plate": "keep",
+    "grasp_wine_bottle": "keep",
+    "lift_bowl": "drop",
+    "lift_cream_cheese": "drop",
+    "lift_plate": "drop",
+    "lift_wine_bottle": "drop",
+    "open_drawer": "keep",
+    "open_middle_drawer": "keep",
+    "perceive": "drop",
+    "place_bowl": "keep",
+    "place_plate": "keep",
+    "place_wine_bottle": "keep",
+    "release_bowl": "keep",
+    "release_plate": "keep",
+    "transport_bowl": "drop",
+    "transport_cream_cheese": "drop",
+    "transport_plate": "drop",
+    "transport_wine_bottle": "drop"
+  },
+  "reasons": {
+    "approach_black_bottle": "Pure motion toward the object, a transition not a semantic step.",
+    "approach_bowl": "Moving toward the bowl is a motion phase, not a world-state change.",
+    "approach_cream_cheese": "Reaching toward the object is a transition.",
+    "approach_drawer": "Moving to the drawer is pure motion.",
+    "approach_middle_drawer": "Approaching the drawer is a motion phase.",
+    "approach_plate": "Moving toward the plate is a transition.",
+    "approach_wine_bottle": "Reaching toward the bottle is pure motion.",
+    "grasp_black_bottle": "Grasping changes what the gripper holds, a semantic step.",
+    "grasp_bowl": "Grasping the bowl changes gripper state, worth recording.",
+    "grasp_cream_cheese": "Grasping changes what is held, a semantic action.",
+    "grasp_middle_drawer": "Grasping the drawer handle is the meaningful grip action.",
+    "grasp_plate": "Grasping the plate changes gripper state.",
+    "grasp_wine_bottle": "Grasping the bottle changes what is held.",
+    "lift_bowl": "Lifting straight up is a pure motion phase.",
+    "lift_cream_cheese": "Lifting is a transition, not a world-state change.",
+    "lift_plate": "Lifting straight up is pure motion.",
+    "lift_wine_bottle": "Lifting the bottle is a motion phase.",
+    "open_drawer": "Opening the drawer changes the world state, a semantic step.",
+    "open_middle_drawer": "Opening the drawer is a meaningful state change.",
+    "perceive": "Perception step, not a manipulation action.",
+    "place_bowl": "Placing the bowl into/onto a target changes world state.",
+    "place_plate": "Placing the plate is a semantic placement action.",
+    "place_wine_bottle": "Placing the bottle at the target changes world state.",
+    "release_bowl": "Releasing changes what the gripper holds, a semantic step.",
+    "release_plate": "Releasing the plate changes gripper state.",
+    "transport_bowl": "Carrying across is a pure motion phase.",
+    "transport_cream_cheese": "Transporting is a transition, not a state change.",
+    "transport_plate": "Carrying the plate is a motion phase.",
+    "transport_wine_bottle": "Transporting the bottle across is pure motion."
+  },
+  "labels_seen": {
+    "approach_black_bottle": [
+      "turn on the stove"
+    ],
+    "approach_bowl": [
+      "put the bowl on the stove",
+      "open the top drawer and put the bowl inside",
+      "put the bowl on top of the cabinet"
+    ],
+    "approach_cream_cheese": [
+      "put the cream cheese in the bowl"
+    ],
+    "approach_drawer": [
+      "open the top drawer and put the bowl inside"
+    ],
+    "approach_middle_drawer": [
+      "open the middle drawer of the cabinet"
+    ],
+    "approach_plate": [
+      "push the plate to the front of the stove"
+    ],
+    "approach_wine_bottle": [
+      "put the wine bottle on top of the cabinet",
+      "put the wine bottle on the rack"
+    ],
+    "grasp_black_bottle": [
+      "turn on the stove"
+    ],
+    "grasp_bowl": [
+      "put the bowl on the stove",
+      "open the top drawer and put the bowl inside",
+      "put the bowl on top of the cabinet"
+    ],
+    "grasp_cream_cheese": [
+      "put the cream cheese in the bowl"
+    ],
+    "grasp_middle_drawer": [
+      "open the middle drawer of the cabinet"
+    ],
+    "grasp_plate": [
+      "push the plate to the front of the stove"
+    ],
+    "grasp_wine_bottle": [
+      "put the wine bottle on top of the cabinet",
+      "put the wine bottle on the rack"
+    ],
+    "lift_bowl": [
+      "put the bowl on the stove",
+      "open the top drawer and put the bowl inside",
+      "put the bowl on top of the cabinet"
+    ],
+    "lift_cream_cheese": [
+      "put the cream cheese in the bowl"
+    ],
+    "lift_plate": [
+      "push the plate to the front of the stove"
+    ],
+    "lift_wine_bottle": [
+      "put the wine bottle on top of the cabinet",
+      "put the wine bottle on the rack"
+    ],
+    "open_drawer": [
+      "open the top drawer and put the bowl inside"
+    ],
+    "open_middle_drawer": [
+      "open the middle drawer of the cabinet"
+    ],
+    "perceive": [
+      "open the middle drawer of the cabinet",
+      "put the bowl on the stove",
+      "put the wine bottle on top of the cabinet"
+    ],
+    "place_bowl": [
+      "open the top drawer and put the bowl inside",
+      "put the bowl on top of the cabinet"
+    ],
+    "place_plate": [
+      "push the plate to the front of the stove"
+    ],
+    "place_wine_bottle": [
+      "put the wine bottle on top of the cabinet",
+      "put the wine bottle on the rack"
+    ],
+    "release_bowl": [
+      "open the top drawer and put the bowl inside",
+      "put the bowl on top of the cabinet"
+    ],
+    "release_plate": [
+      "push the plate to the front of the stove"
+    ],
+    "transport_bowl": [
+      "open the top drawer and put the bowl inside",
+      "put the bowl on top of the cabinet",
+      "put the bowl on the plate"
+    ],
+    "transport_cream_cheese": [
+      "put the cream cheese in the bowl"
+    ],
+    "transport_plate": [
+      "push the plate to the front of the stove"
+    ],
+    "transport_wine_bottle": [
+      "put the wine bottle on top of the cabinet",
+      "put the wine bottle on the rack"
+    ]
+  }
+}

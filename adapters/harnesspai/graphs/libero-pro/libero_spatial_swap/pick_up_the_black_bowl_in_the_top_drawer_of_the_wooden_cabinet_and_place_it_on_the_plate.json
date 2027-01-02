@@ -1,0 +1,38 @@
+{
+  "benchmark": "libero-pro",
+  "suite": "libero_spatial_swap",
+  "task_name": "pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate",
+  "task_id": 4,
+  "task": "Pick the akita black bowl in the top layer of the wooden cabinet and place it on the plate",
+  "source": "manual_from_task_definition",
+  "source_file": "third_party/LIBERO-PRO/libero/libero/bddl_files/libero_spatial_swap/pick_up_the_black_bowl_in_the_top_drawer_of_the_wooden_cabinet_and_place_it_on_the_plate.bddl",
+  "verification": "not_simulated",
+  "start": "s0",
+  "nodes": [
+    {"id": "s0", "type": "state", "label": "start"},
+    {"id": "p0", "type": "action", "label": "perceive", "description": "Locate the plate and the black bowl inside the initially open top drawer. Do not select the identical bowl on top of the cabinet."},
+    {"id": "a0", "type": "action", "label": "approach_black_bowl_in_top_drawer", "description": "Reach through the top drawer opening with clearance from the lip and cabinet."},
+    {"id": "s1", "type": "state", "label": "at_black_bowl_in_top_drawer"},
+    {"id": "a1", "type": "action", "label": "grasp_black_bowl", "description": "Secure the bowl without contacting the drawer walls."},
+    {"id": "s2", "type": "state", "label": "grasped_black_bowl"},
+    {"id": "a2", "type": "action", "label": "extract_black_bowl_from_top_drawer", "description": "Move the bowl out through the opening, keeping it clear of the drawer lip and the cabinet above it."},
+    {"id": "s3", "type": "state", "label": "black_bowl_clear_of_top_drawer"},
+    {"id": "a3", "type": "action", "label": "transport_black_bowl_to_plate", "description": "Carry the bowl over the observed plate."},
+    {"id": "s4", "type": "state", "label": "black_bowl_over_plate"},
+    {"id": "a4", "type": "action", "label": "place_black_bowl_on_plate", "description": "Lower the bowl onto the plate, release and retract without shifting either object."},
+    {"id": "s5", "type": "state", "label": "black_bowl_from_top_drawer_on_plate", "terminal": true}
+  ],
+  "edges": [
+    ["s0", "p0"],
+    ["p0", "a0"],
+    ["a0", "s1"],
+    ["s1", "a1"],
+    ["a1", "s2"],
+    ["s2", "a2"],
+    ["a2", "s3"],
+    ["s3", "a3"],
+    ["a3", "s4"],
+    ["s4", "a4"],
+    ["a4", "s5"]
+  ]
+}

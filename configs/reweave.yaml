@@ -1,0 +1,17 @@
+sandbox:
+  backend: local
+llm:
+  model: deepseek-flash
+  protocol: anthropic
+method:
+  name: reweave
+  source_root: physical-rsi/ReWeave
+  python: .venv-reweave/bin/python
+tasks:
+  benchmark: libero-pro
+  names:
+    - libero_spatial_swap/pick_up_the_black_bowl_next_to_the_ramekin_and_place_it_on_the_plate
+evaluation:
+  workers: 2
+  video: false
+output_dir: runs/reweave

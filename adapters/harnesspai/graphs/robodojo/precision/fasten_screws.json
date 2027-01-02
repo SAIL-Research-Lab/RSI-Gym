@@ -1,0 +1,34 @@
+{
+  "benchmark": "robodojo",
+  "suite": "precision",
+  "task_name": "fasten_screws",
+  "task_id": 0,
+  "task": "Insert and tighten each screw into the nut of the same color.",
+  "source": "manual_from_task_definition",
+  "source_file": "third_party/RoboDojo/task/RoboDojo/tasks/fasten_screws.py",
+  "verification": "not_simulated",
+  "start": "s0",
+  "nodes": [
+    {"id": "s0", "type": "state", "label": "start"},
+    {"id": "p0", "type": "action", "label": "perceive", "description": "Locate the screws and nuts and identify same-color pairs and their axes."},
+    {"id": "a0", "type": "action", "label": "pair_screws_with_same_color_nuts", "description": "Match each screw to its nut without mixing pairs."},
+    {"id": "s1", "type": "state", "label": "same_color_screw_nut_pairs_identified"},
+    {"id": "a1", "type": "action", "label": "align_and_engage_first_screw", "description": "Align the first screw with its matching nut and engage it without displacing the nut."},
+    {"id": "s2", "type": "state", "label": "first_screw_engaged_in_matching_nut"},
+    {"id": "a2", "type": "action", "label": "tighten_and_repeat_for_all_pairs", "description": "Tighten the engaged screw and verify it stays seated, then repeat the align, insert and tighten sequence for the remaining pairs."},
+    {"id": "s3", "type": "state", "label": "matching_screws_tightened"},
+    {"id": "a3", "type": "action", "label": "release_grippers_and_return_arms_home", "description": "Open both grippers and return the arms without disturbing the assembly."},
+    {"id": "s4", "type": "state", "label": "all_pairs_fastened_and_open_grippers_home", "terminal": true}
+  ],
+  "edges": [
+    ["s0", "p0"],
+    ["p0", "a0"],
+    ["a0", "s1"],
+    ["s1", "a1"],
+    ["a1", "s2"],
+    ["s2", "a2"],
+    ["a2", "s3"],
+    ["s3", "a3"],
+    ["a3", "s4"]
+  ]
+}

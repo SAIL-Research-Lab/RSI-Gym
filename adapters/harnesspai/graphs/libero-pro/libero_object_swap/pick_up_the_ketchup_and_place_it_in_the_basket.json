@@ -1,0 +1,38 @@
+{
+  "benchmark": "libero-pro",
+  "suite": "libero_object_swap",
+  "task_name": "pick_up_the_ketchup_and_place_it_in_the_basket",
+  "task_id": 4,
+  "task": "Pick the ketchup and place it in the basket",
+  "source": "manual_from_task_definition",
+  "source_file": "third_party/LIBERO-PRO/libero/libero/bddl_files/libero_object_swap/pick_up_the_ketchup_and_place_it_in_the_basket.bddl",
+  "verification": "not_simulated",
+  "start": "s0",
+  "nodes": [
+    {"id": "s0", "type": "state", "label": "start"},
+    {"id": "p0", "type": "action", "label": "perceive", "description": "Locate the upright ketchup bottle and the inside of the basket."},
+    {"id": "a0", "type": "action", "label": "approach_ketchup", "description": "Approach the upright ketchup bottle along a clear grasp direction."},
+    {"id": "s1", "type": "state", "label": "at_ketchup"},
+    {"id": "a1", "type": "action", "label": "grasp_ketchup", "description": "Secure the object and verify the grasp before moving."},
+    {"id": "s2", "type": "state", "label": "grasped_ketchup"},
+    {"id": "a2", "type": "action", "label": "lift_ketchup", "description": "Lift clear of the initial support and nearby objects."},
+    {"id": "s3", "type": "state", "label": "lifted_ketchup"},
+    {"id": "a3", "type": "action", "label": "transport_ketchup_to_basket", "description": "Carry the object without losing the grasp or disturbing existing placements."},
+    {"id": "s4", "type": "state", "label": "ketchup_over_basket"},
+    {"id": "a4", "type": "action", "label": "place_ketchup_in_basket", "description": "Lower, release, and check the required placement relation."},
+    {"id": "s5", "type": "state", "label": "ketchup_in_basket", "terminal": true}
+  ],
+  "edges": [
+    ["s0", "p0"],
+    ["p0", "a0"],
+    ["a0", "s1"],
+    ["s1", "a1"],
+    ["a1", "s2"],
+    ["s2", "a2"],
+    ["a2", "s3"],
+    ["s3", "a3"],
+    ["a3", "s4"],
+    ["s4", "a4"],
+    ["a4", "s5"]
+  ]
+}

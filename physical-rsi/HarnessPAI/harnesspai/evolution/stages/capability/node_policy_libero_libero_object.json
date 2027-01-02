@@ -1,0 +1,305 @@
+{
+  "policy": {
+    "approach_alphabet_soup": "drop",
+    "approach_bbq_sauce": "drop",
+    "approach_butter": "drop",
+    "approach_chocolate_pudding": "drop",
+    "approach_cream_cheese": "drop",
+    "approach_ketchup": "drop",
+    "approach_milk": "drop",
+    "approach_orange_juice": "drop",
+    "approach_salad_dressing": "drop",
+    "approach_tomato_sauce": "drop",
+    "grasp_alphabet_soup": "keep",
+    "grasp_bbq_sauce": "keep",
+    "grasp_butter": "keep",
+    "grasp_chocolate_pudding": "keep",
+    "grasp_cream_cheese": "keep",
+    "grasp_ketchup": "keep",
+    "grasp_milk": "keep",
+    "grasp_orange_juice": "keep",
+    "grasp_salad_dressing": "keep",
+    "grasp_tomato_sauce": "keep",
+    "lift_alphabet_soup": "drop",
+    "lift_bbq_sauce": "drop",
+    "lift_butter": "drop",
+    "lift_chocolate_pudding": "drop",
+    "lift_cream_cheese": "drop",
+    "lift_ketchup": "drop",
+    "lift_milk": "drop",
+    "lift_orange_juice": "drop",
+    "lift_salad_dressing": "drop",
+    "lift_tomato_sauce": "drop",
+    "perceive": "drop",
+    "place_bbq_sauce": "keep",
+    "place_butter": "keep",
+    "place_chocolate_pudding": "keep",
+    "place_ketchup": "keep",
+    "place_milk": "keep",
+    "place_orange_juice": "keep",
+    "place_salad_dressing": "keep",
+    "place_tomato_sauce": "keep",
+    "release_alphabet_soup": "keep",
+    "release_bbq_sauce": "keep",
+    "release_butter": "keep",
+    "release_chocolate_pudding": "keep",
+    "release_cream_cheese": "keep",
+    "release_ketchup": "keep",
+    "release_milk": "keep",
+    "release_orange_juice": "keep",
+    "release_salad_dressing": "keep",
+    "release_tomato_sauce": "keep",
+    "transport_alphabet_soup": "drop",
+    "transport_bbq_sauce": "drop",
+    "transport_butter": "drop",
+    "transport_chocolate_pudding": "drop",
+    "transport_cream_cheese": "drop",
+    "transport_ketchup": "drop",
+    "transport_milk": "drop",
+    "transport_orange_juice": "drop",
+    "transport_salad_dressing": "drop",
+    "transport_tomato_sauce": "drop"
+  },
+  "reasons": {
+    "approach_alphabet_soup": "Pure motion toward the object, a transition not a semantic step.",
+    "approach_bbq_sauce": "Pure motion toward the object, a transition not a semantic step.",
+    "approach_butter": "Pure motion toward the object, a transition not a semantic step.",
+    "approach_chocolate_pudding": "Pure motion toward the object, a transition not a semantic step.",
+    "approach_cream_cheese": "Pure motion toward the object, a transition not a semantic step.",
+    "approach_ketchup": "Pure motion toward the object, a transition not a semantic step.",
+    "approach_milk": "Pure motion toward the object, a transition not a semantic step.",
+    "approach_orange_juice": "Pure motion toward the object, a transition not a semantic step.",
+    "approach_salad_dressing": "Pure motion toward the object, a transition not a semantic step.",
+    "approach_tomato_sauce": "Pure motion toward the object, a transition not a semantic step.",
+    "grasp_alphabet_soup": "Grasping changes what the gripper holds, a semantic step.",
+    "grasp_bbq_sauce": "Grasping changes what the gripper holds, a semantic step.",
+    "grasp_butter": "Grasping changes what the gripper holds, a semantic step.",
+    "grasp_chocolate_pudding": "Grasping changes what the gripper holds, a semantic step.",
+    "grasp_cream_cheese": "Grasping changes what the gripper holds, a semantic step.",
+    "grasp_ketchup": "Grasping changes what the gripper holds, a semantic step.",
+    "grasp_milk": "Grasping changes what the gripper holds, a semantic step.",
+    "grasp_orange_juice": "Grasping changes what the gripper holds, a semantic step.",
+    "grasp_salad_dressing": "Grasping changes what the gripper holds, a semantic step.",
+    "grasp_tomato_sauce": "Grasping changes what the gripper holds, a semantic step.",
+    "lift_alphabet_soup": "Lifting straight up is a pure motion phase, a transition.",
+    "lift_bbq_sauce": "Lifting straight up is a pure motion phase, a transition.",
+    "lift_butter": "Lifting straight up is a pure motion phase, a transition.",
+    "lift_chocolate_pudding": "Lifting straight up is a pure motion phase, a transition.",
+    "lift_cream_cheese": "Lifting straight up is a pure motion phase, a transition.",
+    "lift_ketchup": "Lifting straight up is a pure motion phase, a transition.",
+    "lift_milk": "Lifting straight up is a pure motion phase, a transition.",
+    "lift_orange_juice": "Lifting straight up is a pure motion phase, a transition.",
+    "lift_salad_dressing": "Lifting straight up is a pure motion phase, a transition.",
+    "lift_tomato_sauce": "Lifting straight up is a pure motion phase, a transition.",
+    "perceive": "Perception step, not a physical manipulation action.",
+    "place_bbq_sauce": "Placing the object into the target changes world state, a semantic step.",
+    "place_butter": "Placing the object into the target changes world state, a semantic step.",
+    "place_chocolate_pudding": "Placing the object into the target changes world state, a semantic step.",
+    "place_ketchup": "Placing the object into the target changes world state, a semantic step.",
+    "place_milk": "Placing the object into the target changes world state, a semantic step.",
+    "place_orange_juice": "Placing the object into the target changes world state, a semantic step.",
+    "place_salad_dressing": "Placing the object into the target changes world state, a semantic step.",
+    "place_tomato_sauce": "Placing the object into the target changes world state, a semantic step.",
+    "release_alphabet_soup": "Releasing changes what the gripper holds and deposits the object, a semantic step.",
+    "release_bbq_sauce": "Releasing changes what the gripper holds and deposits the object, a semantic step.",
+    "release_butter": "Releasing changes what the gripper holds and deposits the object, a semantic step.",
+    "release_chocolate_pudding": "Releasing changes what the gripper holds and deposits the object, a semantic step.",
+    "release_cream_cheese": "Releasing changes what the gripper holds and deposits the object, a semantic step.",
+    "release_ketchup": "Releasing changes what the gripper holds and deposits the object, a semantic step.",
+    "release_milk": "Releasing changes what the gripper holds and deposits the object, a semantic step.",
+    "release_orange_juice": "Releasing changes what the gripper holds and deposits the object, a semantic step.",
+    "release_salad_dressing": "Releasing changes what the gripper holds and deposits the object, a semantic step.",
+    "release_tomato_sauce": "Releasing changes what the gripper holds and deposits the object, a semantic step.",
+    "transport_alphabet_soup": "Carrying the object across is a pure motion phase, a transition.",
+    "transport_bbq_sauce": "Carrying the object across is a pure motion phase, a transition.",
+    "transport_butter": "Carrying the object across is a pure motion phase, a transition.",
+    "transport_chocolate_pudding": "Carrying the object across is a pure motion phase, a transition.",
+    "transport_cream_cheese": "Carrying the object across is a pure motion phase, a transition.",
+    "transport_ketchup": "Carrying the object across is a pure motion phase, a transition.",
+    "transport_milk": "Carrying the object across is a pure motion phase, a transition.",
+    "transport_orange_juice": "Carrying the object across is a pure motion phase, a transition.",
+    "transport_salad_dressing": "Carrying the object across is a pure motion phase, a transition.",
+    "transport_tomato_sauce": "Carrying the object across is a pure motion phase, a transition."
+  },
+  "labels_seen": {
+    "approach_alphabet_soup": [
+      "pick up the alphabet soup and place it in the basket"
+    ],
+    "approach_bbq_sauce": [
+      "pick up the bbq sauce and place it in the basket"
+    ],
+    "approach_butter": [
+      "pick up the butter and place it in the basket"
+    ],
+    "approach_chocolate_pudding": [
+      "pick up the chocolate pudding and place it in the basket"
+    ],
+    "approach_cream_cheese": [
+      "pick up the cream cheese and place it in the basket"
+    ],
+    "approach_ketchup": [
+      "pick up the ketchup and place it in the basket"
+    ],
+    "approach_milk": [
+      "pick up the milk and place it in the basket"
+    ],
+    "approach_orange_juice": [
+      "pick up the orange juice and place it in the basket"
+    ],
+    "approach_salad_dressing": [
+      "pick up the salad dressing and place it in the basket"
+    ],
+    "approach_tomato_sauce": [
+      "pick up the tomato sauce and place it in the basket"
+    ],
+    "grasp_alphabet_soup": [
+      "pick up the alphabet soup and place it in the basket"
+    ],
+    "grasp_bbq_sauce": [
+      "pick up the bbq sauce and place it in the basket"
+    ],
+    "grasp_butter": [
+      "pick up the butter and place it in the basket"
+    ],
+    "grasp_chocolate_pudding": [
+      "pick up the chocolate pudding and place it in the basket"
+    ],
+    "grasp_cream_cheese": [
+      "pick up the cream cheese and place it in the basket"
+    ],
+    "grasp_ketchup": [
+      "pick up the ketchup and place it in the basket"
+    ],
+    "grasp_milk": [
+      "pick up the milk and place it in the basket"
+    ],
+    "grasp_orange_juice": [
+      "pick up the orange juice and place it in the basket"
+    ],
+    "grasp_salad_dressing": [
+      "pick up the salad dressing and place it in the basket"
+    ],
+    "grasp_tomato_sauce": [
+      "pick up the tomato sauce and place it in the basket"
+    ],
+    "lift_alphabet_soup": [
+      "pick up the alphabet soup and place it in the basket"
+    ],
+    "lift_bbq_sauce": [
+      "pick up the bbq sauce and place it in the basket"
+    ],
+    "lift_butter": [
+      "pick up the butter and place it in the basket"
+    ],
+    "lift_chocolate_pudding": [
+      "pick up the chocolate pudding and place it in the basket"
+    ],
+    "lift_cream_cheese": [
+      "pick up the cream cheese and place it in the basket"
+    ],
+    "lift_ketchup": [
+      "pick up the ketchup and place it in the basket"
+    ],
+    "lift_milk": [
+      "pick up the milk and place it in the basket"
+    ],
+    "lift_orange_juice": [
+      "pick up the orange juice and place it in the basket"
+    ],
+    "lift_salad_dressing": [
+      "pick up the salad dressing and place it in the basket"
+    ],
+    "lift_tomato_sauce": [
+      "pick up the tomato sauce and place it in the basket"
+    ],
+    "perceive": [
+      "pick up the alphabet soup and place it in the basket",
+      "pick up the cream cheese and place it in the basket",
+      "pick up the salad dressing and place it in the basket"
+    ],
+    "place_bbq_sauce": [
+      "pick up the bbq sauce and place it in the basket"
+    ],
+    "place_butter": [
+      "pick up the butter and place it in the basket"
+    ],
+    "place_chocolate_pudding": [
+      "pick up the chocolate pudding and place it in the basket"
+    ],
+    "place_ketchup": [
+      "pick up the ketchup and place it in the basket"
+    ],
+    "place_milk": [
+      "pick up the milk and place it in the basket"
+    ],
+    "place_orange_juice": [
+      "pick up the orange juice and place it in the basket"
+    ],
+    "place_salad_dressing": [
+      "pick up the salad dressing and place it in the basket"
+    ],
+    "place_tomato_sauce": [
+      "pick up the tomato sauce and place it in the basket"
+    ],
+    "release_alphabet_soup": [
+      "pick up the alphabet soup and place it in the basket"
+    ],
+    "release_bbq_sauce": [
+      "pick up the bbq sauce and place it in the basket"
+    ],
+    "release_butter": [
+      "pick up the butter and place it in the basket"
+    ],
+    "release_chocolate_pudding": [
+      "pick up the chocolate pudding and place it in the basket"
+    ],
+    "release_cream_cheese": [
+      "pick up the cream cheese and place it in the basket"
+    ],
+    "release_ketchup": [
+      "pick up the ketchup and place it in the basket"
+    ],
+    "release_milk": [
+      "pick up the milk and place it in the basket"
+    ],
+    "release_orange_juice": [
+      "pick up the orange juice and place it in the basket"
+    ],
+    "release_salad_dressing": [
+      "pick up the salad dressing and place it in the basket"
+    ],
+    "release_tomato_sauce": [
+      "pick up the tomato sauce and place it in the basket"
+    ],
+    "transport_alphabet_soup": [
+      "pick up the alphabet soup and place it in the basket"
+    ],
+    "transport_bbq_sauce": [
+      "pick up the bbq sauce and place it in the basket"
+    ],
+    "transport_butter": [
+      "pick up the butter and place it in the basket"
+    ],
+    "transport_chocolate_pudding": [
+      "pick up the chocolate pudding and place it in the basket"
+    ],
+    "transport_cream_cheese": [
+      "pick up the cream cheese and place it in the basket"
+    ],
+    "transport_ketchup": [
+      "pick up the ketchup and place it in the basket"
+    ],
+    "transport_milk": [
+      "pick up the milk and place it in the basket"
+    ],
+    "transport_orange_juice": [
+      "pick up the orange juice and place it in the basket"
+    ],
+    "transport_salad_dressing": [
+      "pick up the salad dressing and place it in the basket"
+    ],
+    "transport_tomato_sauce": [
+      "pick up the tomato sauce and place it in the basket"
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "benchmark": "libero-pro",
+  "suite": "libero_goal_swap",
+  "task_name": "put_the_wine_bottle_on_the_rack",
+  "task_id": 9,
+  "task": "Put the wine bottle on the rack",
+  "source": "manual_from_task_definition",
+  "source_file": "third_party/LIBERO-PRO/libero/libero/bddl_files/libero_goal_swap/put_the_wine_bottle_on_the_rack.bddl",
+  "verification": "not_simulated",
+  "start": "s0",
+  "nodes": [
+    {"id": "s0", "type": "state", "label": "start"},
+    {"id": "p0", "type": "action", "label": "perceive", "description": "Locate the wine bottle and the placement region on top of the wine rack."},
+    {"id": "a0", "type": "action", "label": "approach_wine_bottle", "description": "Approach the observed wine bottle along a clear grasp direction."},
+    {"id": "s1", "type": "state", "label": "at_wine_bottle"},
+    {"id": "a1", "type": "action", "label": "grasp_wine_bottle", "description": "Secure the object and verify the grasp before moving."},
+    {"id": "s2", "type": "state", "label": "grasped_wine_bottle"},
+    {"id": "a2", "type": "action", "label": "lift_wine_bottle", "description": "Lift clear of the initial support and nearby objects."},
+    {"id": "s3", "type": "state", "label": "lifted_wine_bottle"},
+    {"id": "a3", "type": "action", "label": "transport_wine_bottle_to_wine_rack", "description": "Carry the object without losing the grasp or disturbing existing placements."},
+    {"id": "s4", "type": "state", "label": "wine_bottle_over_wine_rack"},
+    {"id": "a4", "type": "action", "label": "place_wine_bottle_on_wine_rack", "description": "Lower, release, and check the required placement relation."},
+    {"id": "s5", "type": "state", "label": "wine_bottle_on_wine_rack", "terminal": true}
+  ],
+  "edges": [
+    ["s0", "p0"],
+    ["p0", "a0"],
+    ["a0", "s1"],
+    ["s1", "a1"],
+    ["a1", "s2"],
+    ["s2", "a2"],
+    ["a2", "s3"],
+    ["s3", "a3"],
+    ["a3", "s4"],
+    ["s4", "a4"],
+    ["a4", "s5"]
+  ]
+}

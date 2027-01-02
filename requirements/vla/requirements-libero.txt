@@ -1,0 +1,4 @@
+# LIBERO Pi0.5 inference service (.venv-vla). Install from the repository root.
+./physical-rsi/RPent[rlinf]
+rpent-openpi @ git+https://github.com/RLinf/openpi.git@rpent
+omegaconf

@@ -1,0 +1,5 @@
+name: robosuite
+# channel: $CONDA_CHANNEL from setup.sh (tuna mirror by default)
+dependencies:
+  - python=3.10
+  - pip

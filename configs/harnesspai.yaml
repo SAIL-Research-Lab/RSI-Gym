@@ -1,0 +1,19 @@
+artifacts: download  # download | share; candidate evaluations keep downloading.
+sandbox:
+  backend: local
+llm:
+  model: deepseek-flash
+  protocol: anthropic
+method:
+  name: harnesspai
+  source_root: physical-rsi/HarnessPAI
+  # python: /path/to/harnesspai-core/bin/python  # Needs HarnessPAI dependencies and Claude Code on PATH.
+  graph: null  # Path to the selected task's native HarnessPAI graph JSON.
+  # suite: native_suite  # Only needed if it differs from the Gym suite name.
+tasks:
+  benchmark: libero-pro
+  names: []  # One Gym suite/task_name. Gym loads its train/validation/eval seed lists.
+evaluation:
+  workers: 1
+  video: true
+output_dir: runs/harnesspai

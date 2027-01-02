@@ -1,0 +1,37 @@
+# Placeholder version (published). The real values live in models.yaml.bk next to this
+# file (gitignored); when it exists it is read instead of this one.
+#
+# Model roles (paper Table 2). Codex writes all code; Gemini does every
+# video/image call: rollout video scoring and graph building (watch the expert).
+#
+# Keys: this file is tracked by git, so put real keys in configs/local.yaml
+# (gitignored) under the same layout, e.g.
+#   models:
+#     coder: {api_key: "sk-..."}
+#     vlm:   {api_keys: ["sk-a", "sk-b"]}
+# local.yaml is deep-merged over this file.
+#
+# Env vars override at runtime:
+#   CODEX_MODEL           -> coder.model
+#   VDM_MODEL             -> vlm.model
+#   VDM_URL / GATEWAY     -> vlm.url
+#   API_KEY / API_KEYS    -> tried before vlm.api_keys
+
+# Coding agent: writer, synthesizer, graph builder (codex_build), skill summarizer.
+coder:
+  backend: codex
+  model: gpt-5.6-sol   # null -> model from ~/.codex/config.toml
+  provider: <codex-provider>  # model_provider in ~/.codex/config.toml that api_key is injected into
+  api_key: null        # null -> provider's own auth (~/.codex/auth.json)
+  # the coder endpoint is reached directly: the evolution loop drops these proxy
+  # vars before launching Codex (a proxy breaks its long streams)
+  drop_proxy_env: [http_proxy, https_proxy, HTTP_PROXY, HTTPS_PROXY, all_proxy, ALL_PROXY]
+
+# VLM: video diagnosis/scoring (②.5) and graph building (expert watch, annotate).
+# Must accept video_url mp4 input and go through the gpt-style gateway.
+vlm:
+  backend: gemini
+  model: gemini-3.5-flash   # gateway model id (some gateways need a provider prefix)
+  url: http://<vlm-gateway-host>/v1/chat/completions
+  api_keys: []         # rotated on gateway throttling; the first one is the default
+  no_proxy: [<vlm-gateway-host>, 127.0.0.1, localhost]  # appended to NO_PROXY

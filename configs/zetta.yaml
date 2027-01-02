@@ -1,0 +1,18 @@
+sandbox:
+  backend: local
+llm:
+  model: deepseek-flash
+  protocol: anthropic
+method:
+  name: zetta
+  source_root: physical-rsi/Zetta-Embodiment
+  python: .venv-zetta/bin/python
+  # bundle: /path/to/bundle.json  # Run Gym eval on an existing bundle.
+tasks:
+  benchmark: libero-pro
+  names:
+    - libero_goal_swap/put_the_cream_cheese_in_the_bowl
+evaluation:
+  workers: 8
+  video: true
+output_dir: runs/zetta

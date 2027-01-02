@@ -1,0 +1,16 @@
+# Separate Linux / Python 3.11 native environment. Run pip from the repo root.
+# First run the pinned RoboDojo scripts/install.sh and asset downloads.
+# Keep its Isaac Sim, IsaacLab and cuRobo forks; this file cannot install those.
+# Do not combine with the Python 3.10 ASPIRE provider requirements.
+-r ../../third_party/RoboDojo/scripts/requirements.txt
+# The shared program runtime is currently packaged in ASPIRE, without its extras.
+-e ./physical-rsi/ASPIRE
+# Match RoboDojo scripts/install.sh rather than the ASPIRE provider stack.
+numpy==1.26.0
+gymnasium>=0.29,<2
+scipy==1.15.3
+warp-lang==1.11.0
+imageio[ffmpeg]==2.38.0
+# ESI's native self-collision checks use FCL in the simulator process.
+Cython==3.0.12
+-r ../../physical-rsi/ESI/hybrid_rollout/robodojo/requirements-motion.txt

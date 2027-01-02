@@ -1,0 +1,4 @@
+# Paths are relative to each run's method workspace.
+harness.skills:
+  paths:
+    - .claude/skills/iterative-debugging/skills

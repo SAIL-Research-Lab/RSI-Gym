@@ -1,0 +1,30 @@
+{
+  "benchmark": "robodojo",
+  "suite": "memory",
+  "task_name": "cover_blocks",
+  "task_id": 0,
+  "task": "Cover the blocks from left to right, remember their colors, then uncover them in the order: red, green, and blue.",
+  "source": "manual_from_task_definition",
+  "source_file": "third_party/RoboDojo/task/RoboDojo/tasks/cover_blocks.py",
+  "verification": "not_simulated",
+  "start": "s0",
+  "nodes": [
+    {"id": "s0", "type": "state", "label": "start"},
+    {"id": "p0", "type": "action", "label": "perceive", "description": "Observe the blocks from left to right and remember their color positions before they are hidden."},
+    {"id": "a0", "type": "action", "label": "cover_blocks_left_to_right_with_inverted_cups", "description": "Cover left, middle, and right blocks in that order, keeping cups inverted and leaving blocks in place."},
+    {"id": "s1", "type": "state", "label": "all_three_blocks_covered_in_order"},
+    {"id": "a1", "type": "action", "label": "uncover_red_then_green_then_blue", "description": "Use the remembered positions to remove the cups in color order without moving the blocks."},
+    {"id": "s2", "type": "state", "label": "red_green_blue_uncovered_in_order"},
+    {"id": "a2", "type": "action", "label": "return_arms_home", "description": "Return the controlled arms to their starting poses without disturbing the completed scene."},
+    {"id": "s3", "type": "state", "label": "blocks_uncovered_in_order_and_arms_home", "terminal": true}
+  ],
+  "edges": [
+    ["s0", "p0"],
+    ["p0", "a0"],
+    ["a0", "s1"],
+    ["s1", "a1"],
+    ["a1", "s2"],
+    ["s2", "a2"],
+    ["a2", "s3"]
+  ]
+}
