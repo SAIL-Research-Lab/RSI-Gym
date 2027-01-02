@@ -1,0 +1,92 @@
+#findings #cost{
+  --pc-Claude:#f28c43;--pc-GPT:#465369;--pc-DeepSeek:#4387ff;--pc-line:#b12d34;
+  background:#f5f8fc;color:var(--ink)
+}
+#cost .pc-intro{display:grid;grid-template-columns:46% 45%;align-items:center;justify-content:space-between}
+#cost .pc-intro h2{text-wrap:balance}
+#cost .pc-caption a{color:var(--ink);text-underline-offset:3px;text-decoration:underline}
+#cost .pc-intro p{margin-top:18px;max-width:53ch}
+#cost .pc-outcome h3{font-size:clamp(1.16rem,1.6vw,1.4rem);letter-spacing:-.035em}
+#cost .pc-outcome dl{display:grid;grid-template-columns:repeat(3,1fr);margin:16px 0 0;padding-top:21px;border-top:1px solid #cbd6e3}
+#cost .pc-outcome dl div{display:flex;flex-direction:column-reverse}
+#cost .pc-outcome dt{font-size:clamp(.79rem,1.1vw,.95rem);color:var(--graph);margin-top:7px}
+#cost .pc-outcome dd{font-size:clamp(2.4rem,4vw,3.7rem);font-weight:585;line-height:1.1;letter-spacing:-.052em}
+#cost .pc-outcome small{font-size:.62em;margin-left:.025em}
+#cost .pc-outcome dl div:last-child{justify-self:end;color:var(--accent)}
+#cost .pc-legend{margin:clamp(34px,4.3vw,64px) 0 27px;display:flex;align-items:center;gap:20px;justify-content:space-between}
+#cost :is(.pc-methods,.pc-models){display:flex;align-items:center;gap:10px clamp(12px,1.8vw,30px);flex-wrap:wrap;line-height:1.3}
+#cost .pc-methods{font-size:clamp(.86rem,1.18vw,1rem);font-weight:605;letter-spacing:-.016em}
+#cost .pc-models{color:#435974;font-size:.88rem;margin-top:16px}
+#cost .pc-legend span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+#cost .pc-methods img{width:22px;height:20px;object-fit:contain}
+#cost .pc-methods img[src$="/ESI.png"],#cost .pc-esi{clip-path:circle(50%) fill-box}
+#cost .pc-models i{width:15px;height:15px;border:2.35px solid currentColor;border-radius:50%;background:white}
+#cost .pc-models b{border-top:2px dashed var(--pc-line);width:29px;position:relative}
+#cost .pc-models b::after{content:"";position:absolute;left:9px;top:-7px;width:9px;height:9px;background:white;border:1.5px solid #465369;border-radius:50%;box-shadow:0 0 0 3px #e9c8c8}
+#cost .pc-replay{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:42px;font-size:.91rem;font-weight:555}
+#cost .pc-replay:hover{color:var(--accent)}
+#findings #cost .pc-replay svg{stroke:currentColor;fill:none;width:18px;height:18px;transition:transform .25s var(--smooth-out)}
+#cost .pc-replay:hover svg{transform:rotate(-45deg)}
+#cost .pc-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 1.3%}
+#cost .pc-row+.pc-row{margin-top:26px}
+#cost .pc-row h3{font-size:1.21rem;display:flex;align-items:center;gap:16px;grid-column:1/-1;letter-spacing:-.022em}
+#cost .pc-row h3::after{content:"";height:1px;flex:1;background:#cbd6e3}
+#cost .pc-panel{position:relative;min-width:0;margin:0}
+#findings #cost .pc-panel svg{font:465 14px Geist,Arial,sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+#cost .pc-title{font-size:15px;font-weight:610;fill:var(--ink)}
+#cost .pc-grid path{stroke:#dbe4ef;stroke-width:1}
+#cost .pc-axis{stroke:#455b74;stroke-width:1.3;fill:none}
+#cost .pc-frontier{stroke:var(--pc-line);stroke-width:2;stroke-dasharray:5 5;stroke-linecap:butt;fill:none}
+#cost .pc-halo{fill:#e29fa0;stroke:#e29fa0;stroke-width:3;opacity:.56}
+#cost .pc-point{cursor:pointer}
+#cost .pc-point:is(:hover,:focus) circle{stroke-width:4}
+#cost .pc-point:focus-visible{outline-offset:4px;border-radius:50%}
+#cost .pc-tip{
+  --pc-half:min(136px,48%);
+  position:absolute;z-index:2;pointer-events:none;background:var(--ink);color:white;display:block;
+  width:max-content;max-width:calc(2 * var(--pc-half));padding:8px 12px;border-radius:7px;
+  font-size:.81rem;white-space:pre-line;line-height:1.55;letter-spacing:0;
+  transform:translate(-50%,calc(-100% - 18px))
+}
+#cost .pc-tip[hidden]{display:none}
+#cost .pc-tip.pc-below{transform:translate(-50%,18px)}
+#findings #cost .pc-caption{max-width:100ch;font-size:.88rem;line-height:1.55;margin:25px auto 0;text-align:center}
+@media screen{
+  #cost .pc-panel{--step:660ms;--start:740ms}
+  #cost .pc-panel :is(.pc-symbol,.pc-halo,.pc-frontier){visibility:hidden}
+  #cost .pc-shown :is(.pc-symbol,.pc-halo,.pc-frontier){visibility:visible}
+  #cost .pc-shown .pc-symbol{transform-origin:0 0;animation:pc-enter .56s cubic-bezier(.16,1,.3,1) both}
+  #cost .pc-shown .pc-trace{animation:pc-draw var(--step) cubic-bezier(.35,0,.45,1) calc(var(--start) + var(--step)*var(--n)) both}
+  #cost .pc-shown .pc-halo{transform-box:fill-box;transform-origin:center;animation:pc-light .38s var(--smooth-out) calc(var(--start) - 110ms + var(--step)*var(--n)) both}
+  @keyframes pc-enter{from{opacity:0;transform:translateY(9px) scale(.76)}to{opacity:1;transform:none}}
+  @keyframes pc-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes pc-light{from{opacity:0;transform:scale(.68)}to{opacity:.56;transform:scale(1)}}
+}
+@media(prefers-reduced-motion:reduce){#cost:not(.pc-play) :is(.pc-symbol,.pc-halo,.pc-frontier){visibility:visible;animation:none}#cost:not(.pc-play) .pc-trace{animation:none}}
+@media(max-width:1080px){
+  #cost .pc-intro{grid-template-columns:1fr 1fr;gap:32px}
+  #cost .pc-legend{gap:14px}
+  #findings #cost .pc-panel svg{font-size:16px}
+  #cost .pc-title{font-size:16px}
+}
+@media(max-width:960px){
+  #cost .pc-intro{display:block}
+  #cost .pc-intro h2{max-width:none}
+  #cost .pc-outcome{margin-top:30px}
+  #cost .pc-outcome dd{font-size:clamp(2.2rem,7vw,3.3rem)}
+  #cost .pc-legend{flex-wrap:wrap;gap:4px;margin-bottom:12px}
+  #cost .pc-row{grid-template-columns:1fr;gap:24px;max-width:530px;margin:auto}
+  #findings #cost .pc-panel svg{font-size:14px}
+  #cost .pc-title{font-size:15px}
+  #findings #cost .pc-caption{text-align:left}
+}
+@media(max-width:550px){
+  #cost .pc-methods img{width:19px;height:18px}
+  #cost :is(.pc-methods,.pc-models){font-size:.79rem;gap:11px 15px}
+  #cost .pc-row{gap:17px}
+  #cost .pc-outcome dl{display:flex;justify-content:space-between}
+  #cost .pc-outcome dt{font-size:.73rem}
+  #cost .pc-outcome dd{font-size:clamp(1.85rem,8.5vw,2.4rem)}
+  #findings #cost .pc-panel svg{font-size:16px}
+  #cost .pc-title{font-size:16px}
+}

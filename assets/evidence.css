@@ -1,0 +1,80 @@
+#scatter,#heatmaps{padding:clamp(58px,6.8vw,106px) 0;color:var(--ink)}
+#scatter{background:#f3f7fc}
+#heatmaps{padding-top:0}
+#scatter .ev-split,#heatmaps .ev-dual{display:grid;justify-content:space-between;gap:6%}
+#scatter .ev-split{grid-template-columns:39% 55%;align-items:center}
+#heatmaps .ev-dual{grid-template-columns:47% 47%;border-top:1px solid #dbe3ec;padding-top:clamp(40px,4vw,72px)}
+:is(#scatter,#heatmaps) .ev-eyebrow{font:520 .8rem/1.5 var(--mono);letter-spacing:.065em;text-transform:uppercase;color:var(--accent)}
+#scatter h3,#heatmaps h3{margin:16px 0;font-size:clamp(1.75rem,2.5vw,2.45rem);letter-spacing:-.045em;line-height:1.12;text-wrap:balance}
+#scatter h3{font-size:clamp(2.1rem,3.3vw,3.25rem)}
+:is(#scatter,#heatmaps) .ev-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+:is(#scatter,#heatmaps) .ev-replay{display:flex;align-items:center;gap:6px;font-size:.9rem;font-weight:540;min-height:42px}
+:is(#scatter,#heatmaps) .ev-replay span{font:1.3rem/1 Arial,sans-serif}
+:is(#scatter,#heatmaps) .ev-replay:hover{color:var(--accent)}
+#scatter .ev-group-note,#heatmaps .ev-readout{margin-top:22px;border-left:2px solid var(--accent);padding-left:16px;font-size:.98rem;line-height:1.5;color:#475d76;max-width:56ch}
+#scatter .ev-group-note{min-height:6em;margin-top:32px}
+#scatter .ev-group-note b,#heatmaps .ev-readout b{display:block;font-weight:620;color:var(--ink);margin-bottom:5px}
+#scatter figure{min-width:0;padding-bottom:56px}
+#scatter .ev-gradient{display:flex;align-items:center;gap:10px;color:#44586f;font:480 .87rem var(--mono)}
+#scatter .ev-gradient b{color:var(--ink)}
+#scatter .ev-gradient i{height:11px;width:clamp(88px,16vw,260px);background:linear-gradient(90deg,#4b6d89,#8498af,#c4b4b4,#c67d78,#882222)}
+#scatter .ev-graph{margin:24px 12px 0 58px;position:relative}
+#scatter .ev-graph svg{width:100%;height:auto;overflow:visible}
+#scatter .ev-y{position:absolute;display:flex;flex-direction:column;justify-content:space-between;top:0;bottom:0;right:calc(100% + 14px);font:460 .81rem/0 var(--mono);color:#50637a}
+#scatter .ev-y b{position:absolute;right:calc(100% + 15px);top:50%;transform:rotate(-90deg);color:var(--ink)}
+#scatter .ev-groups{display:grid;grid-template-columns:repeat(3,1fr);position:absolute;top:calc(100% + 14px);left:0;width:100%;justify-items:center}
+#scatter .ev-groups button{font:510 clamp(.78rem,1.1vw,.95rem) var(--mono);white-space:nowrap;border-bottom:2px solid transparent;min-height:40px;padding:0 4px}
+#scatter .ev-groups button:hover,#scatter .ev-groups button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+#scatter .ev-focus circle{stroke:#142b4450}
+#heatmaps article{display:grid;grid-template-rows:auto auto 1fr auto auto;align-items:start}
+#heatmaps article>p{font-size:1.01rem}
+#heatmaps article>p strong{color:var(--ink);font-weight:640}
+#heatmaps .ev-heat{margin-top:28px;display:grid;grid-template-columns:24px 51px 1fr;grid-template-rows:auto 34px auto;align-items:center}
+#heatmaps .ev-x-title{grid-column:3;text-align:center;font-size:.91rem;font-weight:620}
+#heatmaps .ev-x-title span{color:#50637a;font-weight:480}
+#heatmaps .ev-x,#heatmaps .ev-rows{display:grid;font:450 .88rem var(--mono);color:#465f7b;text-align:center}
+#heatmaps .ev-x{grid-column:3;grid-template-columns:repeat(3,1fr)}
+#heatmaps .ev-y-title{grid-area:3/1;justify-self:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:.9rem;font-weight:560;white-space:nowrap}
+#heatmaps .ev-rows{grid-area:3/2;align-self:stretch;align-items:center;grid-template-rows:repeat(3,1fr)}
+#heatmaps .ev-matrix{grid-area:3/3;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+#heatmaps .ev-matrix button{position:relative;aspect-ratio:1.47;min-height:56px;font-weight:640;font-size:clamp(1.3rem,2vw,1.8rem);letter-spacing:-.032em;font-variant-numeric:tabular-nums;color:#13243a}
+#heatmaps article:nth-child(2) .ev-matrix button:first-child{color:#fff}
+#heatmaps .ev-matrix button[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor,inset 0 0 0 4px white}
+#heatmaps .ev-matrix button:focus-visible{z-index:1}
+#heatmaps .ev-readout{min-height:6.5em}
+@media(prefers-reduced-motion:no-preference){
+ #scatter figure:not(.ev-play) .ev-marks,#heatmaps article:not(.ev-play) .ev-matrix{visibility:hidden}
+ #scatter .ev-play .ev-marks circle{transform-box:fill-box;transform-origin:center;animation:ev-spread 1.55s cubic-bezier(.25,.64,.25,1) backwards}
+ @keyframes ev-spread{from{opacity:0;transform:translateX(var(--offset)) scale(.2)} 32%{opacity:1;transform:translateX(var(--offset)) scale(.85)} to{transform:none}}
+ #heatmaps .ev-play .ev-matrix{animation:ev-arrive .72s cubic-bezier(.16,1,.3,1) both}
+ #heatmaps .ev-matrix button::after{content:"";position:absolute;inset:0;border:3px solid var(--accent);opacity:0}
+ #heatmaps article:first-child.ev-play button:nth-child(3n+1)::after{animation:ev-flash 1.18s .6s both}
+ #heatmaps article:first-child.ev-play button:nth-child(n+7)::after{animation:ev-flash 1.18s 1.8s both}
+ #heatmaps article:first-child.ev-play button:nth-child(7)::after{animation:ev-flash 1.18s .6s 2 both}
+ #heatmaps article:last-child.ev-play .ev-matrix button:nth-child(3)::after{animation:ev-flash 1.6s .6s both}
+ @keyframes ev-arrive{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes ev-flash{0%,100%{opacity:0}22%,77%{opacity:1}}
+}
+@media(prefers-reduced-motion:reduce){
+ :is(#scatter,#heatmaps) .ev-replay{display:none}
+}
+@media(max-width:960px){
+ #scatter .ev-split,#heatmaps .ev-dual{grid-template-columns:100%;gap:24px}
+ #heatmaps .ev-dual{gap:48px}
+ #heatmaps .ev-readout,#scatter .ev-group-note{min-height:0;max-width:none}
+ #scatter .ev-group-note{margin-top:20px}
+ #heatmaps .ev-matrix button{font-size:clamp(1rem,4.8vw,1.65rem)}
+}
+@media(max-width:550px){
+ #scatter .ev-graph{margin:18px 6px 0 42px}
+ #scatter .ev-y{font-size:.69rem;right:calc(100% + 9px)}
+ #scatter .ev-y b{right:calc(100% + 9px)}
+ #scatter .ev-groups button{font-size:.69rem;padding:0;letter-spacing:-.04em}
+ #scatter .ev-groups{top:calc(100% + 5px)}
+ #scatter figure{padding-bottom:46px}
+ #heatmaps .ev-heat{grid-template-columns:18px 36px 1fr}
+ #heatmaps .ev-x-title,#heatmaps .ev-y-title,#heatmaps .ev-x,#heatmaps .ev-rows{font-size:.77rem}
+ #heatmaps .ev-matrix{gap:3px}
+ #heatmaps .ev-matrix button{aspect-ratio:1.3}
+ #heatmaps .ev-eyebrow{font-size:.73rem;letter-spacing:.01em}
+}

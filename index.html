@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Physical RSI Gym · Evaluating physical recursive self-improvement</title>
+  <meta name="description" content="Physical RSI Gym evaluates how robots improve through practice, how much they retain across tasks and what deployment costs. Explore the paper, recordings and results.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="stylesheet" href="assets/findings.css">
+  <link rel="stylesheet" href="assets/learning.css">
+  <link rel="stylesheet" href="assets/pareto.css">
+  <link rel="stylesheet" href="assets/protocol.css">
+  <link rel="stylesheet" href="assets/evidence.css">
+  <link rel="stylesheet" href="assets/analysis.css">
+  <link rel="stylesheet" href="assets/explore.css">
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/common.js"></script>
+  <script defer src="assets/learning.js"></script>
+  <script defer src="assets/protocol.js"></script>
+  <script defer src="assets/evidence.js"></script>
+  <script defer src="assets/pareto.js"></script>
+  <script defer src="assets/analysis.js"></script>
+  <script defer src="assets/explore.js"></script>
+  <script defer src="assets/script.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol viewBox="0 0 24 24" id="play"><path d="M6 4.7c0-1.1 1.2-1.7 2.1-1.2l12 7.3a1.4 1.4 0 0 1 0 2.4l-12 7.3A1.4 1.4 0 0 1 6 19.3Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol viewBox="0 0 24 24" id="pause"><path d="M7 5v14M17 5v14" stroke-width="4"/></symbol>
+  <symbol viewBox="0 0 24 24" id="chart"><path d="M3 3v18h18M8 15v-4m5 4V5m5 10V8"/></symbol>
+  <symbol viewBox="0 0 24 24" id="page"><path d="M5 3a1 1 0 0 1 1-1h8l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zM14 2v6h5M9 12h6m-6 4h5"/></symbol>
+  <symbol viewBox="0 0 24 24" id="menu"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+  <symbol viewBox="0 0 24 24" id="close"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol viewBox="0 0 24 24" id="expand"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+  <symbol viewBox="0 0 24 24" id="reset"><path d="M3 10a9.1 9.1 0 1 1 2 8M3 4v6h6"/></symbol>
+  <symbol viewBox="0 0 24 24" id="down"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+  <symbol viewBox="0 0 24 24" id="save"><path d="M12 3v13m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol viewBox="0 0 24 24" id="external"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol viewBox="0 0 24 24" id="code"><path d="m7 6-6 6 6 6M17 6l6 6-6 6M14 4l-4 16"/></symbol>
+  <symbol viewBox="0 0 24 24" id="quote"><path d="M4 13h6v6H4v-8c0-3 2-5 5-6m5 8h6v6h-6v-8c0-3 2-5 5-6"/></symbol>
+</svg>
+<a href="#main" class="skip">Skip to content</a>
+<header class="mast">
+  <div class="wrap head-inner">
+    <a class="brand" href="#overview"><img alt="" width="40" height="39" src="assets/mark.svg">Physical RSI Gym</a>
+    <nav id="nav" aria-label="Main navigation">
+      <a href="#overview" aria-current="location">Overview</a>
+      <a href="#motivation">Motivation</a>
+      <a href="#dynamics">Findings</a>
+      <a href="#analysis">Analysis</a>
+      <a href="#framework">Framework</a>
+      <a href="#explore">Explore</a>
+    </nav>
+    <a class="source-link" href="https://github.com/SAIL-Research-Lab/RSI-Gym" target="_blank" rel="noopener">GitHub <svg><use href="#external"/></svg></a>
+    <button class="mobile icon" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg><use href="#menu"/></svg></button>
+  </div>
+</header>
+<main id="main">
+  <section id="overview" class="hero" aria-labelledby="project">
+    <h1 id="project">
+      <span class="sr-only">Physical RSI Gym</span>
+      <video id="panda" src="assets/panda.mp4" poster="assets/wordmark.png" aria-hidden="true" muted playsinline preload="auto" width="2160" height="1080"></video>
+    </h1>
+    <div class="hero-type">
+      <p class="subtitle">An Evaluation Framework for <br>Physical Recursive Self-Improvement</p>
+      <div class="authors" aria-label="Authors">
+        <span>Fan Yang<sup>1</sup></span>
+        <span>Junsong Wu<sup>1</sup></span>
+        <span>Yihui Cai<sup>1</sup></span>
+        <span>Chenyang Fu<sup>1</sup></span>
+        <span>Ruiyuan Zhang<sup>1</sup></span>
+        <span>Xianyang Liu<sup>1,2</sup></span>
+        <span>Ge Yan<sup>1</sup></span>
+        <span>Qian Feng<sup>2</sup></span>
+        <span>Xinyang Han<sup>3</sup></span>
+        <span>Jiankai Sun<sup>4</sup></span>
+        <span>Guanchu Wang<sup>5</sup></span>
+        <span>Boyi Li<sup>6</sup></span>
+        <span>Tianyu Shi<sup>7</sup></span>
+        <span>Zhenya Lin<sup>8</sup></span>
+        <span>Guang Chen<sup>9</sup></span>
+        <span>Weinan Zhang<sup>1,5</sup></span>
+        <span>Xia Hu<sup>5</sup></span>
+        <span>Jun Wang<sup>10</sup></span>
+        <span>Shangding Gu<sup>1,3,5,*</sup></span>
+      </div>
+      <div class="affiliations" aria-label="Affiliations">
+        <span><sup>1</sup>Shanghai Jiao Tong University</span>
+        <span><sup>2</sup>Pegasus AI</span>
+        <span><sup>3</sup>UC Berkeley</span>
+        <span><sup>4</sup>Stanford University</span>
+        <span><sup>5</sup>Shanghai AI Lab</span>
+        <span><sup>6</sup>CUHK</span>
+        <span><sup>7</sup>McGill University</span>
+        <span><sup>8</sup>Orphlux</span>
+        <span><sup>9</sup>Tongji University</span>
+        <span><sup>10</sup>UCL</span>
+        <span><sup>*</sup>Advisor</span>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="https://arxiv.org/pdf/2612.50975" target="_blank" rel="noopener"><svg><use href="#page"/></svg>Paper</a>
+        <a class="btn" href="#dynamics"><svg><use href="#chart"/></svg>Findings</a>
+        <a class="btn" href="#citation"><svg><use href="#quote"/></svg>Cite</a>
+      </div>
+    </div>
+    <div class="playback">
+      <button id="movie-action" type="button" aria-label="Play animation"><svg><use href="#play"/></svg></button>
+      <div class="phase">
+        <span id="stage-name">Physical RSI Gym</span>
+        <div class="play-line"><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="abstract" aria-labelledby="abstract-title">
+    <div class="wrap">
+      <h2 id="abstract-title">Abstract</h2>
+      <p>In physical recursive self-improvement (RSI), a robot uses feedback from its actions to revise how it solves a task. <strong>Physical RSI Gym</strong> lets researchers compare seven methods across three robotic benchmarks while preserving how each method acts and learns.</p>
+      <p>We measure how much agents improve, whether they keep improving with more practice and how often they lose ground. Across tasks, we distinguish a better starting point from a greater ability to improve. We also retest earlier skills to see what agents retain.</p>
+      <p>In experiments on LIBERO-PRO and RoboDojo, <strong>66.7%</strong> of trajectories with multiple updates showed a regression. Among transfers where the source task improved, forgetting was <strong>2.6 times</strong> as common as signs of overfitting. When prior experience gave agents a head start, that advantage shrank during practice in <strong>83.0%</strong> of cases.</p>
+      <dl class="scope">
+        <div><dt>RSI methods</dt><dd>7</dd></div>
+        <div><dt>Shared services</dt><dd>12</dd></div>
+        <div><dt>Supported benchmarks</dt><dd>3</dd></div>
+        <div><dt>Evaluated tasks</dt><dd>14</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="motivation" aria-labelledby="why-title">
+    <div class="wrap">
+      <p class="kicker">02 / Motivation</p>
+      <h2 id="why-title">How do we know if an agent is <em>getting better at improving?</em></h2>
+      <div class="questions">
+        <a href="#dynamics">
+          <span class="rq-label">RQ1. <svg aria-hidden="true"><use href="#down"/></svg></span>
+          <svg class="rq-figure" viewBox="0 0 180 76" aria-hidden="true">
+            <path class="guide" d="M9 14H171M9 39H171M9 64H171"/>
+            <path class="sketch" pathLength="1" d="M12 64L51 44L90 33L129 22L168 12"/>
+            <path class="sketch alt" pathLength="1" d="M12 64L51 29L90 48L129 42L168 12"/>
+            <circle cx="12" cy="64" r="4"/><circle cx="168" cy="12" r="4"/>
+          </svg>
+          <h3>What do initial and final task performance fail to reveal about self-improvement?</h3>
+        </a>
+        <a href="#protocol">
+          <span class="rq-label">RQ2. <svg aria-hidden="true"><use href="#down"/></svg></span>
+          <svg class="rq-figure" viewBox="0 0 180 76" aria-hidden="true">
+            <g class="node"><rect x="8" y="18" width="41" height="41" rx="9"/><path d="M23 45l5-13 5 13m-8-5h6"/></g>
+            <g class="node other"><rect x="131" y="18" width="41" height="41" rx="9"/><path d="M147 32h5a3 3 0 010 6h-5zm0 6h5a3.5 3.5 0 010 7h-5z"/></g>
+            <path class="sketch" pathLength="1" d="M58 28Q90 6 122 28l-10 1m10-1-3-10"/>
+            <path class="sketch alt return" pathLength="1" d="M122 49Q90 71 58 49l10-1m-10 1 3 10"/>
+          </svg>
+          <h3>Does self-improvement come with overfitting and forgetting?</h3>
+        </a>
+        <a href="#transfer">
+          <span class="rq-label">RQ3. <svg aria-hidden="true"><use href="#down"/></svg></span>
+          <svg class="rq-figure" viewBox="0 0 180 76" aria-hidden="true">
+            <path class="guide" d="M26 64H158M26 12V64M158 12V64"/>
+            <path class="sketch" pathLength="1" d="M26 64L158 12"/>
+            <path class="sketch alt" pathLength="1" d="M26 39L158 25"/>
+            <path class="sketch alt gauge" pathLength="1" d="M13 39v25m-4-25h8m-8 25h8M171 12v13m-4-13h8m-8 13h8"/>
+            <circle cx="26" cy="64" r="4"/><circle cx="26" cy="39" r="4" class="alt"/>
+            <circle cx="158" cy="12" r="4"/><circle cx="158" cy="25" r="4" class="alt"/>
+          </svg>
+          <h3>Do capability transfer and improvement transfer co-occur?</h3>
+        </a>
+      </div>
+      <p class="bridge">Physical RSI Gym lets us study these questions across methods that rewrite code, revise memory or train a policy. Each method keeps its own learning loop. The gym tracks resources and tests each saved version on the same held-out scenes.</p>
+      <figure class="overview-figure">
+        <button type="button" data-open="lab-overview" aria-label="Enlarge the paper overview">
+          <img src="assets/overview.png" width="4659" height="2795" alt="Seven RSI methods connect through twelve shared services to three robotic benchmarks. The evaluation follows improvement, transfer and cost." loading="lazy">
+        </button>
+        <figcaption><span>Figure 1 · Physical RSI Gym</span><button type="button" class="quiet" data-open="lab-overview"><svg><use href="#expand"/></svg>Enlarge</button></figcaption>
+      </figure>
+    </div>
+  </section>
+  <div id="findings"></div>
+  <section id="analysis" aria-label="Further analysis"></section>
+  <div id="explore-root"></div>
+</main>
+</body>
+</html>
